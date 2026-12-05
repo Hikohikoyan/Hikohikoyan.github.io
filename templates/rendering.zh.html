@@ -1,0 +1,29 @@
+<section id="rendering" class="slide case-slide case-reading rendering-slide" aria-labelledby="pipeline-title">
+      <div class="home-frame spread">
+        <header class="spread-copy">
+          <p class="folio-label">合作项目 · Houdini / Unreal Engine</p>
+          <h2 id="pipeline-title">从植被卡片到叶片网格</h2>
+          <p class="home-description">我和 Jiayao Zhang 合作开发流程，将遮罩植被卡片转换为可供 Nanite 渲染的叶片几何。</p>
+          <p class="home-description">我编写了工具使用流程，并提交了 Houdini 19.0.383 版本的 C++ 网格简化改动。</p>
+          <div class="home-links">
+            <a href="$notes/nanite-foliage-assets/index.html">阅读几何拆解 <span class="link-arrow" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/jiayaozhang/NaniteTree/commit/a97e96a888554104c4c4a8b7e7d9b1ea66adb219">查看 C++ 提交 <span class="link-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </header>
+        <div class="pipeline-viewer" data-nanite-viewer>
+          <div class="pipeline-controls" role="group" aria-label="对照网格简化" hidden>
+            <button type="button" data-nanite-view="source" aria-pressed="true" aria-controls="nanite-source">输入三角网格</button>
+            <button type="button" data-nanite-view="reduced" aria-pressed="false" aria-controls="nanite-reduced">25% 目标</button>
+          </div>
+          <figure id="nanite-source" class="pipeline-figure" data-nanite-panel="source">
+            <img src="$assets/covers/nanite-triangulated.webp" width="861" height="861" alt="从剪影描出的叶片三角网格，共 794 个多边形。" loading="lazy" decoding="async">
+            <figcaption>描出叶片剪影后进行三角化 · 794 个多边形。</figcaption>
+          </figure>
+          <figure id="nanite-reduced" class="pipeline-figure" data-nanite-panel="reduced" hidden>
+            <img src="$assets/covers/nanite-reduced25.webp" width="779" height="779" alt="同一片叶子经 NaniteTree 简化后剩 197 个多边形。" loading="lazy" decoding="async">
+            <figcaption>以 25% 为目标简化 · 保留 197 个多边形。</figcaption>
+          </figure>
+          <p class="pipeline-credit"><a href="https://nanitetree.github.io/">Jiayao Zhang 与 Hiko · Nanite Tree Pipeline</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+        </div>
+      </div>
+    </section>

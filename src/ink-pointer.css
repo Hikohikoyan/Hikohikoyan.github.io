@@ -1,0 +1,15 @@
+[data-ink-pointer] {
+  position: fixed;
+  z-index: 4;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+[data-ink-pointer]:not([data-active]),
+html[data-ambient-paused] [data-ink-pointer] { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce), print {
+  [data-ink-pointer] { display: none; }
+}

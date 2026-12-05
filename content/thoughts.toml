@@ -1,0 +1,116 @@
+# Public excerpts and approved image pairings. Editing a selected paragraph requires
+# updating its exact ending here. Other sections never enter the deployment feed.
+
+[[card]]
+note = "ink-wash-edge-controls"
+section_zh = "用材质处理笔触"
+section_en = "Shade along the form"
+end_zh = "遮蔽补上发束重叠的层次。"
+end_en = "to preserve depth where strands overlap."
+image = "assets/gallery/ink-outline-study.webp"
+width = 1200
+height = 900
+alt_zh = "水墨描边的三组对照"
+alt_en = "Three ink-outline studies"
+credit_zh = "本站程序化水墨对照"
+credit_en = "Procedural study · portfolio"
+original_zh = "思路是用各向异性做笔触的ramp，然后将AO叠加在固有色上"
+original_source = "《水墨渲染风格示例》· 2022 年原笔记"
+
+[[card]]
+note = "virtual-camera-framing"
+section_zh = "看主体周围的空间"
+section_en = "Compare the space around the subject"
+end_zh = "增大视场角时走近，减小时退远。"
+end_en = "With a narrower field of view, move away."
+image = "assets/gallery/camera-focal.webp"
+width = 1200
+height = 900
+alt_zh = "同一画幅的两组焦段与距离对照"
+alt_en = "Two focal-length and distance setups"
+credit_zh = "本站镜头实验"
+credit_en = "Lens experiment · portfolio"
+
+[[card]]
+note = "stylized-scene-pipeline"
+section_zh = "先决定哪些形状支撑构图"
+section_en = "Decide which shapes carry the composition"
+end_zh = "直到它在实际镜头尺度下依然醒目。"
+end_en = "at the intended camera scale."
+image = "assets/photos/tree-and-facade.webp"
+width = 832
+height = 611
+alt_zh = "叶片轮廓与建筑立面的对照"
+alt_en = "Silhouetted foliage against a facade"
+credit_zh = "构图参照 · Hiko 原摄"
+credit_en = "Composition reference · Hiko"
+
+[[card]]
+note = "nanite-foliage-assets"
+section_zh = "从卡片恢复几何"
+section_en = "Recover geometry from cards"
+end_zh = "给出了有用的剪影信息。"
+end_en = "provide useful silhouette information."
+image = "assets/gallery/nanite-generated-leaves.webp"
+width = 1280
+height = 960
+alt_zh = "植被叶片的生成几何"
+alt_en = "Generated leaf geometry"
+credit_zh = "Nanite Tree Pipeline · Jiayao Zhang 与 Hiko · CC BY-SA 4.0"
+credit_en = "Nanite Tree Pipeline · Jiayao Zhang and Hiko · CC BY-SA 4.0"
+
+[[card]]
+note = "stylized-lighting-balance"
+section_zh = "先明确光源的职责"
+section_en = "Give each light a job"
+end_zh = "补光负责暗部的可读性和整体色调。"
+end_en = "the overall color tone."
+image = "assets/photos/sunlit-passage.webp"
+width = 486
+height = 668
+alt_zh = "亮边和阴影形成对照的通道"
+alt_en = "A sunlit passage with a deep shadow"
+credit_zh = "光影参照 · Hiko 原摄"
+credit_en = "Lighting reference · Hiko"
+
+[[card]]
+note = "cad-revision-evidence"
+section_zh = "对照同一项要求"
+section_en = "Pair the requirement"
+end_zh = "两个版本各自通过或失效的结果。"
+end_en = "whether it passes."
+image = "assets/gallery/cad-clearance.webp"
+width = 1200
+height = 900
+alt_zh = "修订前后的局部间隙检查"
+alt_en = "Local clearance before and after a revision"
+credit_zh = "本站局部间隙教学示例"
+credit_en = "Illustrative clearance check · portfolio"
+
+[[card]]
+note = "why-aggregate-scores-mislead"
+section_zh = "看一对真实的修订"
+section_en = "Follow a real revision"
+end_zh = "未通过检查。"
+end_en = "gained 28.27 mm³ of material and failed."
+image = "assets/gallery/cad15-sidecut.webp"
+width = 1200
+height = 900
+alt_zh = "cad15 修订的侧切局部诊断"
+alt_en = "Side-cut diagnosis for revision cad15"
+credit_zh = "Hard-CAD 实测与示意几何"
+credit_en = "Hard-CAD measurements and schematic"
+
+[[card]]
+note = "vertex-animation-textures"
+section_zh = "给每个顶点一个地址"
+section_en = "Address one vertex at a time"
+end_zh = "确认导出图像与引擎坐标的纵轴方向。"
+end_en = "for the export and import formats."
+image = "assets/gallery/vat-sampling-study.webp"
+width = 1200
+height = 900
+alt_zh = "顶点动画贴图的帧行、顶点列与像素中心"
+alt_en = "Frames, vertex columns and the center of a texel"
+credit_zh = "按笔记绘制的 VAT 索引示意"
+credit_en = "Illustrative VAT addressing from the note"

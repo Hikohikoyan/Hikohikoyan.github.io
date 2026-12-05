@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101110">
+  <meta name="description" content="$description">
+  <meta name="referrer" content="no-referrer">
+  <title>Hikoyan Huang — $title</title>
+  <link rel="icon" type="image/svg+xml" href="$base/assets/hiko-logo.svg">
+  <link rel="alternate" hreflang="$other_lang" href="$alternate">
+  <link rel="stylesheet" href="$base/wall.css">
+  <link rel="stylesheet" href="$base/wall-overview.css">
+  <link rel="stylesheet" href="$base/wall-atmosphere.css">
+  <link rel="stylesheet" href="$base/card-preview.css">
+  <link rel="stylesheet" href="$base/career-console.css">
+  <link rel="stylesheet" href="$base/profile-dossier.css">
+  <link rel="stylesheet" href="$base/recent.css">
+  <link rel="stylesheet" href="$base/ink-pointer.css">
+  <script src="$base/api/thoughts.$edition.js" defer></script>
+  <script src="$base/thought-batch.js" defer></script>
+  <script src="$base/wall.js" defer></script>
+  <script src="$base/wall-overview.js" defer></script>
+  <script src="$base/wall-atmosphere.js" defer></script>
+  <script src="$base/card-preview.js" defer></script>
+  <script src="$base/career-console.js" defer></script>
+  <script src="$base/ink-pointer.js" defer></script>
+</head>
+<body class="wall-page">
+  <a class="skip" href="#wall">$skip</a>
+  <canvas class="wall-atmosphere" data-wall-atmosphere aria-hidden="true"></canvas>
+  $career_ambient
+  <header class="wall-header">
+    <a class="wall-brand" href="#thoughts"><img src="$base/assets/hiko-logo.svg" width="501" height="383" alt="">Hiko</a>
+    <nav class="wall-nav" aria-label="$navigation">
+      <a href="#about">$about</a>
+      <a href="#recent">$recent</a>
+      <a href="#timeline">$career</a>
+      <a href="#exhibition">$work</a>
+      <a href="#notes">$blog</a>
+      <a href="#guestbook">$guestbook</a>
+    </nav>
+    <nav class="wall-social" aria-label="$social_label">
+      <a href="$linkedin_url" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 19H4V9h3v10ZM5.5 7.5a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM20 19h-3v-5.2c0-1.38-.56-2.05-1.63-2.05-1.22 0-1.87.78-1.87 2.14V19h-3V9h2.88v1.37A3.7 3.7 0 0 1 16.48 9C18.5 9 20 10.23 20 13.09V19Z"/></svg>
+      </a>
+      <a href="$github_url" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.87c-2.78.61-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.57 9.57 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85l-.01 2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+    </nav>
+    <a class="wall-lang" href="$alternate" hreflang="$other_lang" lang="$other_lang">$switch</a>
+  </header>
+  <main id="wall" class="wall-viewport" tabindex="-1" data-wall aria-label="$title">
+    <ol class="wall-track">
+      $cards
+    </ol>
+  </main>
+  <footer class="wall-footer">
+    <span data-wall-mode data-desktop="$desktop_hint" data-mobile="$mobile_hint">$mobile_hint</span>
+    <span data-wall-progress aria-hidden="true"></span>
+    <button type="button" data-wall-prev aria-label="$previous" hidden>←</button>
+    <button type="button" data-wall-next aria-label="$next" hidden>→</button>
+    <button type="button" data-wall-toggle data-play="$play" data-pause="$pause" aria-label="$pause" hidden>Ⅱ</button>
+    <button type="button" data-wall-overview-open aria-haspopup="dialog" aria-controls="wall-overview" hidden>$overview</button>
+  </footer>
+  <dialog class="wall-overview" id="wall-overview" data-wall-overview data-position="$overview_position"
+          data-select="$overview_select" aria-labelledby="wall-overview-title" aria-describedby="wall-overview-help">
+    <div class="wall-overview-shell">
+      <header class="wall-overview-bar">
+        <h2 id="wall-overview-title">$overview</h2>
+        <p><output data-wall-overview-count></output></p>
+        <button type="button" data-wall-overview-close aria-label="$overview_close">×</button>
+      </header>
+      <div class="wall-overview-stage" data-wall-overview-stage></div>
+      <div class="wall-overview-caption">
+        <p data-wall-overview-title></p>
+        <p class="wall-overview-hint" id="wall-overview-help">$overview_hint</p>
+      </div>
+      <nav class="wall-overview-nav" aria-label="$overview">
+        <button type="button" data-wall-overview-prev aria-label="$overview_previous">←</button>
+        <button type="button" data-wall-overview-next aria-label="$overview_next">→</button>
+      </nav>
+    </div>
+  </dialog>
+</body>
+</html>

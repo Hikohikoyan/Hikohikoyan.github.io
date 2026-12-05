@@ -1,0 +1,29 @@
+<section id="rendering" class="slide case-slide case-reading rendering-slide" aria-labelledby="pipeline-title">
+      <div class="home-frame spread">
+        <header class="spread-copy">
+          <p class="folio-label">Co-authored project · Houdini / Unreal Engine</p>
+          <h2 id="pipeline-title">From foliage cards to leaf meshes</h2>
+          <p class="home-description">Jiayao Zhang and I built a Houdini-to-Unreal workflow that turns masked foliage cards into leaf geometry for Nanite.</p>
+          <p class="home-description">I wrote the usage guide and contributed C++ mesh simplification changes for Houdini 19.0.383.</p>
+          <div class="home-links">
+            <a href="$notes/nanite-foliage-assets/index.html">Read the geometry notes <span class="link-arrow" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/jiayaozhang/NaniteTree/commit/a97e96a888554104c4c4a8b7e7d9b1ea66adb219">Inspect the C++ commit <span class="link-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </header>
+        <div class="pipeline-viewer" data-nanite-viewer>
+          <div class="pipeline-controls" role="group" aria-label="Compare mesh simplification" hidden>
+            <button type="button" data-nanite-view="source" aria-pressed="true" aria-controls="nanite-source">Triangulated source</button>
+            <button type="button" data-nanite-view="reduced" aria-pressed="false" aria-controls="nanite-reduced">25% target</button>
+          </div>
+          <figure id="nanite-source" class="pipeline-figure" data-nanite-panel="source">
+            <img src="$assets/covers/nanite-triangulated.webp" width="861" height="861" alt="The traced leaf with dense triangulation and a count of 794 polygons." loading="lazy" decoding="async">
+            <figcaption>Traced leaf before simplification · 794 polygons.</figcaption>
+          </figure>
+          <figure id="nanite-reduced" class="pipeline-figure" data-nanite-panel="reduced" hidden>
+            <img src="$assets/covers/nanite-reduced25.webp" width="779" height="779" alt="The same leaf after the NaniteTree simplification tool, with 197 polygons." loading="lazy" decoding="async">
+            <figcaption>At a 25% target · 197 polygons.</figcaption>
+          </figure>
+          <p class="pipeline-credit"><a href="https://nanitetree.github.io/">Jiayao Zhang and Hiko · Nanite Tree Pipeline</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+        </div>
+      </div>
+    </section>

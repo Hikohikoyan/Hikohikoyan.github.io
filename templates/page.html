@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="$lang" class="$page_class">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="$description">
+  <title>$title · Hiko</title>
+  <link rel="alternate" hreflang="$alternate_lang" href="$alternate">
+  <link rel="icon" type="image/png" href="$favicon_png_url">
+  <link rel="icon" type="image/svg+xml" href="$favicon_url">
+  <link rel="stylesheet" href="$slides_css_url">
+  <link rel="stylesheet" href="$css_url">
+  <link rel="stylesheet" href="$pointer_css_url">
+  <script src="$pointer_js_url" defer></script>
+  <script src="$anchors_url" defer></script>
+  $index_assets
+  $discussion_assets
+  $scene_assets
+  $reading_assets
+</head>
+<body $body_attributes>
+  <a class="skip-link" href="#main">$skip</a>
+  <header class="case-header">
+    <a class="case-mark" href="$home_url" aria-label="Hiko · $home"><img class="brand-mark" src="$favicon_url" width="501" height="383" alt="">HIKO.</a>
+    <nav aria-label="$navigation">
+      <a href="$home_url#evidence">$work</a>
+      <a href="$notes_url">$notes</a>
+      $discussion_nav
+      <a href="$home_url#contact">$contact</a>
+      <a class="case-language" href="$alternate" hreflang="$alternate_lang" lang="$alternate_lang">$switch</a>
+    </nav>
+  </header>
+  <main class="case-main" id="main" tabindex="-1">
+    $body_content
+  </main>
+  $page_end
+</body>
+</html>

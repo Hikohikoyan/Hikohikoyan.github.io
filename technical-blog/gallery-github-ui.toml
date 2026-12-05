@@ -1,0 +1,19 @@
+[[github-ui-meowtodo-task-list]]
+layout = "compare"
+en = "From a public task record to the visible row"
+zh = "公开任务记录与首页显示字段"
+nodes_en = ["name → task label", "important → priority stars", "group → group label", "time → due date"]
+nodes_zh = ["name → 任务名", "important → 星级", "group → 分组", "time → 截止日期"]
+
+[[github-ui-meowtodo-task-list]]
+en = "Proposed order documented in the 2020 README"
+zh = "2020 年 README 里的排序设想"
+nodes_en = ["Time until due", "Urgency", "Importance", "Time added"]
+nodes_zh = ["距离截止时间", "紧急程度", "重要程度", "加入时间"]
+
+[[github-ui-meowtodo-task-list]]
+layout = "compare"
+en = "Three cases for a future fixture"
+zh = "给未来测试样例的三种输入"
+nodes_en = ["Same due date on two tasks", "Empty list or missing date", "Star count outside the expected range"]
+nodes_zh = ["两条任务的截止时间相同", "空列表或缺少截止时间", "星级数超出预期范围"]

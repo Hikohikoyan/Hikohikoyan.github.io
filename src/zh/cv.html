@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hikoyan Huang 的个人简历，涵盖实时渲染、Houdini 和 Unreal 工具开发以及已发表的 CAD 修订研究。">
+  <meta name="color-scheme" content="dark light">
+  <title>简历 · Hikoyan Huang</title>
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="icon" href="../assets/hiko-logo.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="../cv.html">
+  <link rel="stylesheet" href="../cv.css">
+  <link rel="stylesheet" href="../ink-pointer.css">
+  <script defer src="../ink-pointer.js"></script>
+  <link rel="stylesheet" href="../reading-axis.css">
+  <script defer src="../reading-axis.js"></script>
+</head>
+<body data-reading-axis>
+  <nav class="cv-toolbar" aria-label="页面操作">
+    <div>
+      <a href="./index.html">← 个人主页</a>
+      <a href="./index.html#timeline">经历时间线</a>
+    </div>
+    <div>
+      <button id="print-cv" type="button" hidden>打印 / 保存为 PDF</button>
+      <a href="../cv.html" lang="en" hreflang="en">English</a>
+    </div>
+  </nav>
+  <div class="cv-axis-run">
+  <main class="cv-sheet">
+    <header class="cv-header">
+      <div>
+        <h1>Hikoyan Huang</h1>
+        <p class="cv-focus">实时渲染、三维工具与几何验证</p>
+        <p>我做三维资产的制作和检查工具。做过 Houdini 到 Unreal 的植被管线，也在 Hard-CAD 研究里作为第一作者设计和执行生成式 CAD 的修订检查。</p>
+      </div>
+      <address aria-label="公开联系方式与档案">
+        <a href="mailto:heyhikoyan@gmail.com">heyhikoyan@gmail.com</a>
+        <a href="https://github.com/Hikohikoyan">GitHub / Hikohikoyan</a>
+        <a href="https://orcid.org/0009-0005-3616-6357">ORCID 0009-0005-3616-6357</a>
+      </address>
+    </header>
+
+    <section id="publication" aria-labelledby="publication-title">
+      <h2 id="publication-title">发表论文</h2>
+      <article class="cv-entry">
+        <time datetime="2026">2026</time>
+        <div>
+          <h3 lang="en"><a href="https://doi.org/10.1016/j.cag.2026.104824">Hard-CAD: Contract-based diagnostics for generated CAD geometry</a></h3>
+          <p>Hikoyan Huang 与 Jiayao Zhang。<cite lang="en">Computers &amp; Graphics</cite>，第 141 卷，文章 104824。</p>
+          <p><strong>第一作者。</strong>承担研究方法、数据整理、分析、验证和可视化。研究覆盖 30 项建模任务、41 对符合条件的修订。其中一对修订的整体重叠度升高，局部切口却多出 28.27 mm³ 的材料。</p>
+          <p class="cv-links"><a href="./work/hard-cad/index.html">研究案例 ↗</a><a href="https://github.com/Hard-CAD/hard-cad">代码与复现 ↗</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">工作经历</h2>
+      <article class="cv-entry">
+        <span class="cv-period"><time datetime="2022-06">2022.06</time> 入组</span>
+        <div>
+          <h3>字节跳动 · UE5 项目组场景技术美术</h3>
+          <p>支持场景材质与植被渲染管线，参与制定资产制作规范、风格化资产批处理和灯光流程规范。</p>
+        </div>
+      </article>
+      <article class="cv-entry">
+        <span class="cv-period"><time datetime="2021-07">2021.07</time>–<time datetime="2021-09">09</time></span>
+        <div>
+          <h3>网易互娱 · 项目场景组技术美术实习</h3>
+          <p>开发自动化建筑生成工具，在 Unreal Engine 4 编辑器和运行时都能生成建筑。</p>
+        </div>
+      </article>
+      <article class="cv-entry">
+        <span class="cv-period"><time datetime="2020-07">2020.07</time>–<time datetime="2020-08">08</time></span>
+        <div>
+          <h3>吉比特 · 雷霆游戏原画实习</h3>
+          <p>参与《古代战争》角色立绘与场景原画更新。</p>
+        </div>
+      </article>
+      <article class="cv-entry">
+        <span class="cv-period"><time datetime="2019-06">2019.06</time>–<time datetime="2021-06">2021.06</time></span>
+        <div>
+          <h3><a href="https://www.bilibili.com/video/BV1Pa4y1J71w/">《艾瑟萌学院》</a> · 美术设计负责人</h3>
+          <p>负责腾讯与华南理工大学校企合作项目的游戏美术。</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="projects" aria-labelledby="work-title">
+      <h2 id="work-title">代表技术项目</h2>
+      <article class="cv-entry">
+        <time datetime="2025">2025</time>
+        <div>
+          <h3><a href="https://github.com/Hikohikoyan/TechArtTools/commit/e8837fdb44ee325bdaa65f65630557b6b2cfae70">HLSL 读取器</a></h3>
+          <p>写了一个 Python 工具，用于检查 HLSL 着色器。它提取常量缓冲区、采样器与结构体声明，并将部分底层运算改写为易读的表达式。</p>
+        </div>
+      </article>
+      <article class="cv-entry">
+        <time datetime="2024">2024</time>
+        <div>
+          <h3><a href="./notes/virtual-camera-framing/index.html">虚拟相机对照</a>与 <a href="https://github.com/Hikohikoyan/ThumbnailHelper">ThumbnailHelper</a></h3>
+          <p>改变视场角和相机距离，固定主体在画面中的大小，对照透视线索。公开了用于生成 Unreal Engine 资产缩略图的工具。</p>
+        </div>
+      </article>
+      <article class="cv-entry">
+        <span class="cv-period"><time datetime="2023">2023</time>–<time datetime="2024">24</time></span>
+        <div>
+          <h3><a href="https://nanitetree.github.io/">Nanite Tree Pipeline</a></h3>
+          <p>与 Jiayao Zhang 合作开发 Houdini 到 Unreal 的植被流程，把插片重建为 Nanite 叶片网格。编写 2023 年 UE Fest 公开项目的使用指南，并于 2024 年<a href="https://github.com/jiayaozhang/NaniteTree/commit/a97e96a888554104c4c4a8b7e7d9b1ea66adb219">提交 C++ 网格简化改动</a>。公开项目署名单位为腾讯游戏。</p>
+        </div>
+      </article>
+      <article class="cv-entry">
+        <time datetime="2022">2022</time>
+        <div>
+          <h3><a href="./notes/ink-wash-edge-controls/index.html">水墨角色渲染</a></h3>
+          <p>在 Unreal Engine 5 里测试笔触的明暗映射，分别采样场景深度和法线生成轮廓线。</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="education" aria-labelledby="education-title">
+      <h2 id="education-title">教育与奖项</h2>
+      <article class="cv-entry">
+        <time datetime="2022">2022</time>
+        <div>
+          <h3>华南理工大学</h3>
+          <p>本科。主修环境设计（空间设计方向），辅修计算机科学与技术。</p>
+          <p><a href="https://www.shejijingsai.com/2020/10/589961.html">《Light of Life：疫情之下对办公空间的思考》</a>（2020，团队作品）。第七届中国高等院校设计作品大赛抗击新冠疫情类学生组一等奖。</p>
+        </div>
+      </article>
+    </section>
+
+    <div class="cv-practice">
+      <section id="questions" class="cv-methods" aria-labelledby="current-title">
+        <h2 id="current-title">目前想研究的问题</h2>
+        <p>我对三维界面中的视觉判断与几何复核感兴趣。</p>
+      </section>
+      <section class="cv-methods" aria-labelledby="methods-title">
+        <h2 id="methods-title">方法与工具</h2>
+        <p>HLSL 实时着色、Houdini HDA 与 Unreal Engine 资产管线、C++ 网格处理、Python 工具和 CAD 几何检查。</p>
+      </section>
+    </div>
+  </main>
+  </div>
+  <script>
+    const printButton = document.getElementById('print-cv');
+    printButton.hidden = false;
+    printButton.addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>

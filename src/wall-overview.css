@@ -1,0 +1,256 @@
+[data-wall-overview-ready] .wall-item[data-wall-active] .wall-card {
+  touch-action: pan-y;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-wall-overview-ready] .wall-item[data-wall-active] .wall-card :is(.wall-card-head, .wall-media, .wall-card-foot) {
+    cursor: grab;
+  }
+
+  [data-wall-overview-ready] .wall-item[data-wall-active] .wall-open { cursor: pointer; }
+}
+
+.wall-overview {
+  background: transparent;
+  border: 0;
+  color: #e9ebea;
+  height: 100dvh;
+  inset: 0;
+  margin: 0;
+  max-height: none;
+  max-width: none;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  padding: 0;
+  width: 100%;
+}
+
+.wall-overview::backdrop {
+  background:
+    radial-gradient(ellipse at 57% 61%, #10171aab 0, #0a0e11e0 68%),
+    #11141893;
+  backdrop-filter: blur(3px) saturate(0.72);
+}
+
+.wall-overview[open] { animation: wall-overview-enter 280ms cubic-bezier(0.2, 0.75, 0.3, 1) both; }
+
+@keyframes wall-overview-enter {
+  from { opacity: 0; scale: 0.985; }
+  to { opacity: 1; scale: 1; }
+}
+
+.wall-overview-shell {
+  --overview-edge: clamp(1rem, 4.6vw, 4.8rem);
+  height: 100%;
+  isolation: isolate;
+  position: relative;
+}
+
+.wall-overview-bar {
+  align-items: center;
+  display: flex;
+  gap: 0.85rem;
+  inset: max(1rem, env(safe-area-inset-top)) var(--overview-edge) auto;
+  position: absolute;
+  z-index: 40;
+}
+
+.wall-overview-bar h2,
+.wall-overview-bar p {
+  font: 600 clamp(0.74rem, 1.15vw, 0.91rem)/1.2 ui-monospace, Consolas, monospace;
+  margin: 0;
+}
+
+.wall-overview-bar p {
+  color: #a9b3b5;
+  font-variant-numeric: tabular-nums;
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+
+.wall-overview-bar button,
+.wall-overview-nav button {
+  align-items: center;
+  appearance: none;
+  background: linear-gradient(160deg, #dfeef321, #242e33ad 42%, #161b1ee8);
+  border: 1px solid #bbc5ce54;
+  border-radius: 0.28rem;
+  box-shadow: inset 0 1px #e8f4f43b, inset 0 -1px #f6feff18, 0 7px 19px #0005;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  font: 500 1.17rem/1 system-ui, sans-serif;
+  height: 44px;
+  justify-items: center;
+  padding: 0;
+  width: 44px;
+}
+
+.wall-overview-bar button:hover,
+.wall-overview-nav button:hover {
+  background-color: #56667090;
+  border-color: #bbc5ceae;
+}
+
+.wall-overview :is(button):focus-visible {
+  outline: 2px solid #e3eff3;
+  outline-offset: 3px;
+}
+
+.wall-overview-stage {
+  background: radial-gradient(ellipse at 52% 56%, #739daa13, #080a0b00 61%);
+  cursor: grab;
+  inset: clamp(3.25rem, 10vh, 5.5rem) 0 clamp(4rem, 11vh, 6rem);
+  position: absolute;
+  touch-action: none;
+  user-select: none;
+}
+
+.wall-overview[data-dragging] :is(.wall-overview-stage, .wall-overview-tile) {
+  cursor: grabbing;
+}
+
+.wall-overview-tile {
+  align-content: end;
+  appearance: none;
+  aspect-ratio: 1.62;
+  background:
+    linear-gradient(142deg, #324248, #1d2a30 45%, #131719 90%);
+  border: 1px solid #c1d7e16b;
+  border-radius: 0.33rem;
+  box-shadow: 0 13px 32px #080b0d92;
+  color: #eef2f0;
+  cursor: pointer;
+  display: grid;
+  inset: var(--tile-y) auto auto var(--tile-x);
+  isolation: isolate;
+  min-width: 44px;
+  opacity: var(--tile-opacity, 0.8);
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  text-align: start;
+  transform: translate(-50%, -50%) rotate(var(--tile-angle, 0deg)) scale(var(--tile-scale, 1));
+  transition: left 340ms cubic-bezier(0.18, 0.66, 0.24, 1),
+    top 340ms cubic-bezier(0.18, 0.66, 0.24, 1),
+    transform 340ms cubic-bezier(0.18, 0.66, 0.24, 1), opacity 250ms, border-color 200ms;
+  width: clamp(7.4rem, 16vw, 17rem);
+}
+
+.wall-overview-tile[hidden] { display: none; }
+
+.wall-overview-tile img {
+  display: block;
+  height: 100%;
+  inset: 0;
+  object-fit: contain;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: -2;
+}
+
+.wall-overview-tile:has(img) {
+  background: #172025;
+}
+
+.wall-overview-tile::after {
+  background: linear-gradient(180deg, transparent 52%, #0d1315ba);
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.wall-overview-tile-category,
+.wall-overview-tile-name {
+  display: -webkit-box;
+  overflow: hidden;
+  padding-inline: 0.65rem;
+  -webkit-box-orient: vertical;
+}
+
+.wall-overview-tile-category {
+  align-self: start;
+  color: #b9c8cc;
+  font: 500 clamp(0.55rem, 0.7vw, 0.73rem)/1.33 ui-monospace, Consolas, monospace;
+  inset: 0.53rem 0 0;
+  -webkit-line-clamp: 2;
+  position: absolute;
+}
+
+.wall-overview-tile-name {
+  font: 620 clamp(0.64rem, 0.93vw, 0.91rem)/1.28 system-ui, sans-serif;
+  -webkit-line-clamp: 2;
+  padding-block: 0.38rem;
+}
+
+.wall-overview-tile[data-image-ready] .wall-overview-tile-name { opacity: 0; }
+
+.wall-overview-tile[data-image-ready]:is([data-current], :hover, :focus-visible) .wall-overview-tile-name { opacity: 1; }
+
+.wall-overview-tile:is(:hover, :focus-visible, [data-current]) {
+  border-color: #d8f0f1ce;
+  opacity: 1;
+}
+
+.wall-overview-tile[data-current] {
+  box-shadow: 0 0 0 1px #d0eaed6b, 0 15px 39px #070b0cc9;
+}
+
+.wall-overview-caption {
+  inset: 48% 50% auto auto;
+  pointer-events: none;
+  position: absolute;
+  text-align: center;
+  transform: translate(50%, -50%);
+  width: min(56vw, 40rem);
+  z-index: 30;
+}
+
+.wall-overview-caption [data-wall-overview-title] {
+  font: 520 clamp(1.65rem, 4.25vw, 4.25rem)/1.09 system-ui, sans-serif;
+  letter-spacing: -0.045em;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.wall-overview-hint {
+  color: #a8b3b8;
+  font: 500 clamp(0.71rem, 1.05vw, 0.93rem)/1.5 system-ui, sans-serif;
+  margin: 0.68rem 0 0;
+}
+
+.wall-overview-nav {
+  display: flex;
+  gap: 0.55rem;
+  inset: auto auto max(0.9rem, env(safe-area-inset-bottom)) 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: max-content;
+  z-index: 40;
+}
+
+@media (max-width: 580px) {
+  .wall-overview-tile { width: clamp(5.15rem, 26vw, 9.6rem); }
+  .wall-overview-caption { width: 61vw; }
+  .wall-overview-tile-category,
+  .wall-overview-tile-name { padding-inline: 0.35rem; }
+  .wall-overview-tile-category { inset-block-start: 0.29rem; }
+  .wall-overview-tile-name { padding-block: 0.28rem; }
+}
+
+@media (max-height: 440px) {
+  .wall-overview-stage { inset-block: 3.05rem 3.9rem; }
+  .wall-overview-tile { width: clamp(4.55rem, min(13vw, 25vh), 8.3rem); }
+  .wall-overview-caption { inset-block-start: 47%; }
+  .wall-overview-caption [data-wall-overview-title] { font-size: clamp(1.15rem, 4vw, 2rem); }
+  .wall-overview-hint { margin-block-start: 0.34rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall-overview[open] { animation: none; }
+  .wall-overview-tile { transition: none; }
+}

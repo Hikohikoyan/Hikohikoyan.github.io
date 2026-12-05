@@ -1,0 +1,284 @@
+#camera-study .photo-optics-caption { color: #c7c8c4; }
+
+/* The document keeps its native vertical layout on touch screens and in print. */
+@media screen {
+  html[data-axis-active] {
+    --axis-top: calc(var(--bar-height, 3.65rem) + clamp(.65rem, 2.6svh, 2rem));
+    --axis-bottom: clamp(2.8rem, 6.5svh, 4.2rem);
+    --axis-gutter: clamp(.95rem, 4vw, 3.75rem);
+    --axis-column: min(39rem, calc(100vw - var(--axis-gutter) * 2));
+    --axis-column-gap: clamp(1.45rem, 5vw, 4.75rem);
+    --axis-reading-height: max(8rem, calc(100svh - var(--axis-top) - var(--axis-bottom)));
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: none;
+    scroll-padding: 0;
+  }
+
+  [data-axis-active] body[data-reading-axis] {
+    display: flex;
+    inline-size: max-content;
+    min-inline-size: 100vw;
+    block-size: 100svh;
+  }
+
+  [data-axis-active] .case-main,
+  [data-axis-active] :is(.case-entry, .note-entry, .blog-archive) {
+    display: flex;
+    flex: none;
+    align-items: stretch;
+    min-inline-size: 0;
+  }
+
+  [data-axis-active] .case-slide {
+    flex: none;
+    inline-size: var(--axis-measured, 100vw);
+    block-size: 100svh;
+    min-block-size: 0;
+    padding: var(--axis-top) var(--axis-gutter) var(--axis-bottom);
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--line, #444);
+  }
+
+  [data-axis-active] .note-entry .case-opening,
+  [data-axis-active] .note-entry .case-reading {
+    min-block-size: 0;
+    padding-block: var(--axis-top) var(--axis-bottom);
+  }
+
+  [data-axis-active] .case-slide:has([data-axis-columns]) {
+    justify-content: start;
+    align-items: start;
+  }
+
+  [data-axis-active] [data-axis-columns] {
+    column-width: var(--axis-column);
+    column-gap: var(--axis-column-gap);
+    column-fill: auto;
+    block-size: var(--axis-reading-height);
+    inline-size: var(--axis-column);
+    max-inline-size: none;
+    margin-inline: 0;
+    overflow: visible;
+  }
+
+  [data-axis-active] .case-reading > [data-axis-columns] {
+    border: 0;
+    padding: 0;
+    orphans: 3;
+    widows: 3;
+  }
+
+  [data-axis-active] .case-prose :is(h2, h3),
+  [data-axis-active] .cv-sheet h2 {
+    break-after: avoid;
+  }
+
+  [data-axis-active] .case-prose :is(p:has(> img), figure, pre, table),
+  [data-axis-active] .cv-entry {
+    break-inside: avoid;
+  }
+
+  [data-axis-active] .case-prose img {
+    aspect-ratio: auto 16 / 9;
+    max-block-size: min(37svh, calc(var(--axis-reading-height) - 2rem));
+  }
+
+  [data-axis-active] .case-slide.case-footer {
+    inline-size: min(100vw, 41rem);
+    justify-content: center;
+  }
+
+  [data-axis-active] .case-opening .case-cover img {
+    max-block-size: min(43svh, calc(var(--axis-reading-height) - 5.5rem));
+  }
+
+  .case-document[data-axis-active] .case-slide :is(.case-contents, .case-actions) {
+    margin-block-start: .75rem;
+  }
+
+  [data-axis-active] .case-slide .photo-optics { max-inline-size: 66rem; }
+  [data-axis-active] #camera-study .case-prose {
+    max-inline-size: 62rem;
+    padding-inline: 0;
+    border: 0;
+  }
+  [data-axis-active] #camera-study .case-prose h1 { margin-block-start: 0; }
+  [data-axis-active] #camera-study :is(.photo-optics-screen, .photo-optics-still img) {
+    max-block-size: max(4.5rem, min(37svh, calc(var(--axis-reading-height) - 16rem)));
+  }
+  [data-axis-active] #camera-study .photo-optics-still img {
+    margin: 0;
+    object-position: center;
+  }
+
+  [data-axis-active] .case-slide.career-slide {
+    --axis-career-index: clamp(20rem, 44vw, 37rem);
+    --axis-career-reader: clamp(23rem, 44vw, 42rem);
+    inline-size: max(100vw, calc(var(--axis-career-index) + var(--axis-career-reader) + var(--axis-gutter) * 2 + 1.5rem));
+    justify-content: start;
+  }
+  [data-axis-active] .career-slide .career-frame {
+    block-size: var(--axis-reading-height);
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  [data-axis-active] .career-slide .career-layout {
+    grid-template-columns: var(--axis-career-index) var(--axis-career-reader);
+    gap: 1.5rem;
+    min-block-size: 0;
+  }
+  [data-axis-active] .career-slide .career-header,
+  [data-axis-active] .career-slide .career-heading {
+    max-inline-size: min(100%, calc(100vw - 2 * var(--axis-gutter)));
+  }
+  [data-axis-active] .career-slide .career-heading {
+    padding-block-end: .65rem;
+  }
+  [data-axis-active] .career-slide [data-career-ready] .career-panel,
+  [data-axis-active] .career-slide[data-career-ready] .career-panel {
+    min-block-size: 0;
+    padding: clamp(.7rem, 2vw, 1.4rem);
+  }
+  [data-axis-active] .career-slide .career-entries {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-block-size: none;
+    overflow: auto;
+  }
+  [data-axis-active] .career-slide .career-entries [data-career-entry] {
+    grid-template-columns: minmax(0, 1fr);
+    padding: .4rem .55rem;
+    text-decoration: none;
+  }
+  [data-axis-active] .career-slide .career-entry-type {
+    grid-column: 1;
+  }
+  [data-axis-active] .career-slide .career-index {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    scroll-margin-inline-start: var(--axis-gutter);
+  }
+  [data-axis-active] .career-slide :is(.career-index, .career-reader) {
+    align-self: stretch;
+    min-block-size: 0;
+  }
+  [data-axis-active] .career-slide .career-reader { overflow: auto; }
+  [data-axis-active] .career-slide .career-panel {
+    min-block-size: 100%;
+  }
+
+  [data-axis-active] .note-entry > .guestbook,
+  [data-axis-active] .case-reading > .guestbook {
+    flex: none;
+    inline-size: var(--axis-measured, calc(var(--axis-column) + var(--axis-gutter) * 2));
+    margin: 0;
+    padding: var(--axis-top) var(--axis-gutter) var(--axis-bottom);
+    border-inline-end: 1px solid var(--line, #444);
+  }
+
+  [data-axis-active] .case-reading:has(> .guestbook) {
+    inline-size: max-content;
+    padding: 0;
+    border: 0;
+  }
+
+  [data-axis-active] .guestbook :is(.guestbook-form, .guestbook-lane, .guestbook-list li) {
+    break-inside: avoid;
+  }
+
+  [data-axis-active] .guestbook-interface { margin-block-start: .75rem; }
+
+  [data-axis-active] .guestbook textarea { resize: none; }
+
+  [data-axis-active] .reading-rail {
+    inset: calc(var(--bar-height) + .35rem) var(--axis-gutter) auto auto;
+    flex-direction: row;
+    gap: .4rem;
+    translate: none;
+  }
+  [data-axis-active] .reading-rail__segment {
+    flex: none;
+    inline-size: min(1.5rem, calc(10rem / var(--rail-segments, 1)));
+    block-size: 1rem;
+  }
+  [data-axis-active] .reading-rail__segment::before {
+    inset: .24rem 0 auto;
+    inline-size: auto;
+    block-size: 3px;
+  }
+  [data-axis-active] .reading-rail__segment::after {
+    inset: calc(100% + .2rem) 0 auto auto;
+    translate: none;
+  }
+
+  [data-axis-active] .blog-archive {
+    --axis-column: min(33rem, calc(100vw - var(--axis-gutter) * 2));
+    max-inline-size: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  [data-axis-active] .blog-archive > :is(.blog-archive-intro, .blog-year, .blog-search-empty) {
+    flex: none;
+    inline-size: var(--axis-measured, calc(var(--axis-column) + var(--axis-gutter) * 2));
+    padding: var(--axis-top) var(--axis-gutter) var(--axis-bottom);
+    margin: 0;
+    border-block-start: 0;
+    border-inline-end: 1px solid var(--blog-line);
+  }
+
+  [data-axis-active] .blog-year {
+    display: block;
+    --axis-reading-height: max(6.5rem, calc(100svh - var(--axis-top) - var(--axis-bottom) - 2.1rem));
+  }
+
+  [data-axis-active] .blog-year h2 { margin-block: 0 .85rem; padding: 0; }
+  [data-axis-active] .blog-year li { break-inside: avoid; }
+  [data-axis-active] .blog-note { padding-block: .7rem; }
+  [data-axis-active] .blog-year [id] { scroll-margin-inline-start: var(--axis-gutter); }
+
+  [data-axis-active] .cv-toolbar {
+    position: fixed;
+    z-index: 5;
+    inset: 0 0 auto;
+    inline-size: 100%;
+    min-block-size: 3.65rem;
+    padding: .55rem var(--axis-gutter);
+    border-block-end: 1px solid #444;
+    background: #131313f5;
+  }
+
+  [data-axis-active] .cv-axis-run {
+    inline-size: var(--axis-measured, calc(var(--axis-column) + var(--axis-gutter) * 2));
+    min-inline-size: 100vw;
+    padding: var(--axis-top) var(--axis-gutter) var(--axis-bottom);
+    background: linear-gradient(145deg, #202020, #0e0e0e 30rem);
+  }
+
+  [data-axis-active] .cv-sheet {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+    background: none;
+    column-rule: 1px solid #434343;
+  }
+
+  [data-axis-active] .cv-sheet :is(.cv-header, .cv-practice) { grid-template-columns: 1fr; }
+  [data-axis-active] .cv-sheet .cv-entry { grid-template-columns: minmax(4rem, .22fr) minmax(0, 1fr); }
+  [data-axis-active] .cv-sheet .cv-practice { display: block; }
+  [data-axis-active] .cv-sheet .cv-header h1 { font-size: clamp(1.7rem, 4.5vw, 3.1rem); }
+  [data-axis-active] .cv-sheet [id] { scroll-margin-inline-start: var(--axis-gutter); }
+}
+
+@media screen and (max-height: 42rem) {
+  [data-axis-active] .career-slide .career-heading {
+    gap: .2rem 1rem;
+    padding-block: .45rem;
+  }
+  [data-axis-active] .career-slide .career-entries {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  [data-axis-active] .career-slide .career-entry-type { display: none; }
+}

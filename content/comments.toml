@@ -1,0 +1,5 @@
+# Public repository for portfolio feedback. The separate repository publishing
+# hikohikoyan.github.io has Issues disabled.
+# HIKO_ISSUES_REPO overrides this value. With no configured repo, a Pages
+# workflow can use its own GITHUB_REPOSITORY if it has enabled Issues.
+repo = "Hikohikoyan/hiko.github.io"

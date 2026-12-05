@@ -1,0 +1,54 @@
+# Figures from linked public Hard-CAD sources; the WebP plates chart published counts or render the documented fixtures.
+
+[[github-research-cad-entity-screen]]
+path = "/assets/gallery/hard-cad-screening-bands.webp"
+en = "Published screening results · no fixed-XYZ candidates, one permuted-axis candidate at 10%"
+zh = "公开筛查结果 · 固定 XYZ 各档均为 0，允许换轴时在 10% 档得到 1 个候选"
+
+[[github-research-cad-entity-screen]]
+en = "From imported cases to screened dimension tuples"
+zh = "从导入记录筛到可用的尺寸组"
+nodes_en = ["22 document cases", "2,086 imported solid occurrences", "13 explicit-unit tuples", "1,576 solid occurrences associated with those tuples"]
+nodes_zh = ["22 份文档", "2,086 个导入实体实例", "13 个单位明确的尺寸组", "这些尺寸组对应 1,576 个实体实例"]
+
+[[github-research-cad-entity-screen]]
+en = "Evidence checks implemented by the replay script"
+zh = "复核脚本实现的证据检查"
+nodes_en = ["Verify protocol and result hashes", "Check ordered cohort against the protocol", "Recompute recorded row totals", "Check equality with the reported summary"]
+nodes_zh = ["检查协议与结果的摘要", "与协议核对样本顺序", "用逐项记录重算汇总", "和公布的汇总结果比较"]
+
+[[github-research-cad-contract-proposals]]
+path = "/assets/gallery/hard-cad-json-decoding.webp"
+en = "Published Hard-CAD comparison on the same replies · strict JSON matched 41/61 cuts, fence removal matched 61/61"
+zh = "Hard-CAD 公开对照 · 同一批回复中，严格 JSON 匹配 41/61 项切除，去掉外层围栏后匹配 61/61 项"
+
+[[github-research-cad-contract-proposals]]
+layout = "compare"
+en = "Coverage of applicable requirements downstream"
+zh = "两条路径在下游覆盖的适用要求"
+nodes_en = ["Strict · 119/169 covered, 50 unavailable", "Decoded · 169/169 local verdicts covered"]
+nodes_zh = ["严格解析 · 覆盖 119/169，50 项不可用", "解码后 · 覆盖 169/169 项局部判定"]
+
+[[github-research-cad-contract-proposals]]
+en = "What the verifier checks before recomputing the result"
+zh = "复核程序重算前先检查什么"
+nodes_en = ["Frozen protocol and result identity", "Prompts reconstructed from the recipes", "Identical response references across paths", "Item-level totals and coverage"]
+nodes_zh = ["冻结的协议与结果身份", "根据配方重建的提示", "两条路径引用同一批回复", "逐项汇总与覆盖数量"]
+
+[[github-research-cad-semantic-fixtures]]
+path = "/assets/gallery/hard-cad-bore-fixtures.webp"
+en = "Blender render from public fixture dimensions · through-hole, blind-hole, and solid plates from left to right"
+zh = "按公开测试件尺寸重建的 Blender 渲染 · 从左到右是贯穿孔、盲孔和实心板"
+
+[[github-research-cad-semantic-fixtures]]
+layout = "compare"
+en = "Two outputs for one set of solids"
+zh = "同一组实体的两种输出"
+nodes_en = ["CLIP · ranks the three solids for two image–text queries", "FreeCAD · checks material in the declared diameter 8 mm through-region"]
+nodes_zh = ["CLIP · 根据两条图文检索请求排序三个实体", "FreeCAD · 检查指定直径 8 mm 的贯穿区域内有无材料"]
+
+[[github-research-cad-semantic-fixtures]]
+en = "Expected bore check for the known controls"
+zh = "三个已知测试件的预期孔检查结果"
+nodes_en = ["Through-hole plate · PASS", "Blind-hole plate · FAIL", "Solid plate · FAIL"]
+nodes_zh = ["贯穿孔板 · 通过", "盲孔板 · 未通过", "实心板 · 未通过"]

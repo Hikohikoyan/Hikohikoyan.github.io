@@ -1,0 +1,101 @@
+<!-- preview:cad -->
+<div class="card-preview" data-card-preview="cad">
+  <fieldset class="cp-switch">
+    <legend class="cp-visually-hidden">Compare CAD30 revisions</legend>
+    <label><input type="radio" name="cp-cad-view" value="compare" data-card-preview-status="CAD30 base void occupied. Initial 37.70 cubic millimetres, fail. Revision 0.00 cubic millimetres, pass." checked><span>Compare</span></label>
+    <label><input type="radio" name="cp-cad-view" value="base" data-card-preview-status="CAD30 initial assembly. Base void occupied by 37.70 cubic millimetres. Fail."><span>Initial</span></label>
+    <label><input type="radio" name="cp-cad-view" value="alternate" data-card-preview-status="CAD30 revised assembly. Base void occupied by 0.00 cubic millimetres. Pass."><span>Revision</span></label>
+  </fieldset>
+  <div class="cp-stage cp-compare-stage">
+    <figure class="cp-proof" data-proof="base">
+      <div class="cp-proof-image"><img src="$assets/gallery/cad30-initial.webp" width="1200" height="820" alt="Initial CAD30 assembly with the occupied void marked at the foot of the post." fetchpriority="high" decoding="async"></div>
+      <figcaption>
+        <span class="cp-proof-label">Initial</span>
+        <strong class="cp-proof-value cp-fail">37.70 <small>mm³</small></strong><span class="cp-proof-verdict cp-fail">Fail</span>
+      </figcaption>
+    </figure>
+    <figure class="cp-proof" data-proof="alternate">
+      <div class="cp-proof-image"><img src="$assets/gallery/cad30-feedback.webp" width="1200" height="820" alt="Revised CAD30 assembly with a raised cover and the cleared void ringed at the base." fetchpriority="high" decoding="async"></div>
+      <figcaption>
+        <span class="cp-proof-label">Revision</span>
+        <strong class="cp-proof-value cp-pass">0.00 <small>mm³</small></strong><span class="cp-proof-verdict cp-pass">Pass</span>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="cp-caption">CAD30 base void occupied · Hard-CAD Cycles renders and archived measurements</p>
+  <span class="cp-visually-hidden" role="status" data-card-preview-live></span>
+</div>
+
+<!-- preview:nanite -->
+<div class="card-preview" data-card-preview="nanite">
+  <fieldset class="cp-switch">
+    <legend class="cp-visually-hidden">Compare Nanite mesh simplification</legend>
+    <label><input type="radio" name="cp-nanite-view" value="compare" data-card-preview-status="Houdini leaf mesh. Triangulated source 794 polygons, reduced to 197 polygons at a 25 percent target." checked><span>Compare</span></label>
+    <label><input type="radio" name="cp-nanite-view" value="base" data-card-preview-status="Triangulated source. 794 polygons."><span>Triangulated</span></label>
+    <label><input type="radio" name="cp-nanite-view" value="alternate" data-card-preview-status="25 percent target. 197 polygons retained."><span>25% target</span></label>
+  </fieldset>
+  <div class="cp-stage cp-compare-stage">
+    <figure class="cp-proof" data-proof="base">
+      <div class="cp-proof-image"><img src="$assets/covers/nanite-triangulated.webp" width="861" height="861" alt="Wireframe capture of the triangulated leaf with the Houdini polygon count." loading="lazy" decoding="async"></div>
+      <figcaption>
+        <span class="cp-proof-label">Triangulated</span>
+        <strong class="cp-proof-value ">794 <small>faces</small></strong>
+      </figcaption>
+    </figure>
+    <figure class="cp-proof" data-proof="alternate">
+      <div class="cp-proof-image"><img src="$assets/covers/nanite-reduced25.webp" width="779" height="779" alt="The same traced leaf after the NaniteTree simplification step." loading="lazy" decoding="async"></div>
+      <figcaption>
+        <span class="cp-proof-label">25% target</span>
+        <strong class="cp-proof-value ">197 <small>faces</small></strong>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="cp-caption">Same traced leaf · Houdini captures · NaniteTree, CC BY-SA 4.0</p>
+  <span class="cp-visually-hidden" role="status" data-card-preview-live></span>
+</div>
+
+<!-- preview:hlsl -->
+<div class="card-preview" data-card-preview="hlsl">
+  <fieldset class="cp-switch">
+    <legend class="cp-visually-hidden">Select a shader rewrite rule</legend>
+    <label><input type="radio" name="cp-hlsl-view" value="base" data-card-preview-status="rcp of x rewrites to one divided by x." checked><span><code>rcp</code></span></label>
+    <label><input type="radio" name="cp-hlsl-view" value="alternate" data-card-preview-status="rsqrt of x rewrites to one divided by the square root of x."><span><code>rsqrt</code></span></label>
+  </fieldset>
+  <div class="cp-stage cp-trace-stage">
+    <div class="cp-trace">
+      <dl><dt>Instruction</dt><dd class="cp-base"><code>rcp(x)</code></dd><dd class="cp-alternate"><code>rsqrt(x)</code></dd></dl>
+      <span class="cp-trace-line" aria-hidden="true"></span>
+      <dl><dt>Inspection output</dt><dd class="cp-base"><code>1 / x</code></dd><dd class="cp-alternate"><code>1 / sqrt(x)</code></dd></dl>
+    </div>
+  </div>
+  <p class="cp-caption">TechArtTools · ReadHLSL.py · e8837fd</p>
+  <span class="cp-visually-hidden" role="status" data-card-preview-live></span>
+</div>
+
+<!-- preview:camera -->
+<div class="card-preview" data-card-preview="camera">
+  <fieldset class="cp-switch">
+    <legend class="cp-visually-hidden">Compare two focal lengths with subject framing held fixed</legend>
+    <label><input type="radio" name="cp-camera-view" value="compare" data-card-preview-status="The subject holds at 34 percent of frame width in both views. The rear window grows from 0.68 to 1.00 times the subject width." checked><span>Compare</span></label>
+    <label><input type="radio" name="cp-camera-view" value="base" data-card-preview-status="35 millimetres at 4.60 metres. Subject width 34 percent. Window to subject width ratio 0.68."><span>35 mm</span></label>
+    <label><input type="radio" name="cp-camera-view" value="alternate" data-card-preview-status="70 millimetres at 9.20 metres. Subject width 34 percent. Window to subject width ratio 1.00."><span>70 mm</span></label>
+  </fieldset>
+  <div class="cp-stage cp-compare-stage">
+    <figure class="cp-proof" data-proof="base">
+      <div class="cp-proof-image"><img src="$assets/gallery/camera-optics-35.webp" width="960" height="600" alt="The 35 millimetre simulation shows the foreground photograph at its fixed scale and a narrower rear window." loading="lazy" decoding="async"></div>
+      <figcaption>
+        <span class="cp-proof-label">35 mm · 4.60 m</span>
+        <strong class="cp-proof-value ">0.68×</strong>
+      </figcaption>
+    </figure>
+    <figure class="cp-proof" data-proof="alternate">
+      <div class="cp-proof-image"><img src="$assets/gallery/camera-optics-70.webp" width="960" height="600" alt="The 70 millimetre simulation keeps the foreground photograph the same width and makes the rear window appear wider." loading="lazy" decoding="async"></div>
+      <figcaption>
+        <span class="cp-proof-label">70 mm · 9.20 m</span>
+        <strong class="cp-proof-value ">1.00×</strong>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="cp-caption">Window / subject width · Subject fixed at 34% of frame · Hiko’s photo in a simulation</p>
+  <span class="cp-visually-hidden" role="status" data-card-preview-live></span>
+</div>

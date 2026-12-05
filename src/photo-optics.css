@@ -1,0 +1,151 @@
+.photo-optics {
+  min-inline-size: 0;
+  margin: 0;
+  border-block: 1px solid #575e68;
+  color: #eceeed;
+  background: #191c20;
+}
+
+.photo-optics [hidden] { display: none; }
+
+.photo-optics-still {
+  display: grid;
+  place-items: center;
+  min-block-size: 0;
+  background: #1c1c1c;
+}
+
+.photo-optics-still img {
+  display: block;
+  max-block-size: clamp(14rem, 43svh, 25rem);
+  inline-size: 100%;
+  object-fit: contain;
+}
+
+.photo-optics-views {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: #777;
+}
+
+.photo-optics-view { min-inline-size: 0; background: linear-gradient(160deg,#282c32,#171a1d 75%); }
+
+.photo-optics-view > p {
+  margin: 0;
+  padding: .52rem .68rem;
+  font-size: clamp(.75rem, 1.2vw, .95rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.photo-optics-screen {
+  aspect-ratio: 8 / 5;
+  background: #111;
+}
+
+.photo-optics-screen svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+}
+
+.photo-optics-screen .optics-ceiling { fill: #232324; }
+.photo-optics-screen .optics-floor { fill: #262727; }
+.photo-optics-screen .optics-wall { fill: #353736; }
+.photo-optics-screen .optics-wall-near { fill: #2d2e2f; }
+.photo-optics-screen .optics-back-wall { fill: #383737; }
+.photo-optics-screen .optics-window-frame { fill: #252525; }
+.photo-optics-screen .optics-window-glass { fill: #8e979c; }
+.photo-optics-screen .optics-grid-line { fill: none; stroke: #4a4a47; stroke-width: .75; }
+.photo-optics-screen .optics-beam { fill: #565654; }
+.photo-optics-screen .optics-beam-edge { fill: none; stroke: #757570; stroke-width: .8; }
+.photo-optics-screen .optics-stand { fill: #98968d; }
+.photo-optics-screen .optics-print-border { fill: #777d82; }
+.photo-optics-screen .optics-reticle { fill: none; stroke: #f0efe6; stroke-width: .8; opacity: .67; }
+
+.photo-optics-view dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, max-content));
+  justify-content: space-between;
+  gap: .27rem;
+  padding: .48rem .68rem .55rem;
+  margin: 0;
+}
+
+.photo-optics-view dt {
+  margin: 0 0 .16rem;
+  color: #b9c1c8;
+  font-size: .68rem;
+  line-height: 1.1;
+}
+
+.photo-optics-view dd {
+  margin: 0;
+  inline-size: max-content;
+  font: .77rem/1.1 var(--mono, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.photo-optics-settings {
+  padding: .5rem .68rem .24rem;
+  border-block-start: 1px solid #888;
+  color-scheme: dark;
+}
+
+.photo-optics-readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .22rem .55rem;
+  font-size: clamp(.72rem, 1.15vw, .9rem);
+  line-height: 1.25;
+}
+
+.photo-optics-readout label { font-weight: 650; }
+
+.photo-optics-readout [data-optics-focal],
+.photo-optics-readout [data-optics-fov] {
+  white-space: nowrap;
+  font-family: var(--mono, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.photo-optics-settings input {
+  display: block;
+  inline-size: 100%;
+  block-size: 1.9rem;
+  margin: .05rem 0 0;
+  accent-color: #c4d1de;
+  cursor: ew-resize;
+}
+
+.photo-optics-settings input:focus-visible { outline: 2px solid #ebeff3; outline-offset: 1px; }
+
+.photo-optics-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .16rem .8rem;
+  padding: .42rem .68rem;
+  border-block-start: 1px solid #888;
+  color: #3d3d3d;
+  font-size: .67rem;
+  line-height: 1.25;
+}
+
+@media (max-width: 600px) {
+  .photo-optics-view > p { padding: .36rem .42rem; }
+  .photo-optics-view dl {
+    grid-template-columns: 1fr;
+    gap: .16rem;
+    padding: .34rem .42rem;
+  }
+  .photo-optics-view dl div { display: flex; align-items: baseline; justify-content: space-between; gap: .16rem; }
+  .photo-optics-view dt { margin: 0; font-size: .62rem; }
+  .photo-optics-view dd { font-size: .66rem; }
+  .photo-optics-settings { padding: .38rem .42rem .16rem; }
+  .photo-optics-caption { padding: .38rem .42rem; }
+}

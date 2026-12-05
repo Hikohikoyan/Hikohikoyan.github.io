@@ -1,0 +1,100 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #eeeeec;
+  background: #0c0c0c;
+  --rule: #555;
+  --muted: #bebeb9;
+  --entry-rule: #393939;
+  --sheet-width: 54rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-decoration-thickness: .07em; text-underline-offset: .16em; }
+:is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: .25rem; }
+[hidden] { display: none !important; }
+
+.cv-toolbar, .cv-sheet { width: min(calc(100% - 2.4rem), var(--sheet-width)); margin-inline: auto; }
+.cv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .55rem 1.25rem;
+  padding-block: 1rem;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.cv-toolbar div { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.cv-toolbar button {
+  min-height: 2.55rem;
+  padding: .4rem .82rem;
+  border: 1px solid #767676;
+  color: inherit;
+  background: linear-gradient(155deg, #262626, #171717);
+  box-shadow: inset 0 1px #ffffff12;
+  font: inherit;
+  cursor: pointer;
+}
+.cv-toolbar button:hover { background: #303030; }
+
+.cv-sheet {
+  background:
+    radial-gradient(ellipse 18rem 31rem at 93% 1%, transparent 42%, #77777716 51%, transparent 63%),
+    radial-gradient(ellipse 32rem 38rem at 100% 6%, #222, transparent 78%),
+    #141414;
+  border: 1px solid var(--rule);
+  box-shadow: 0 1rem 4rem #0006, inset 0 1px #ffffff10;
+  padding: clamp(1.25rem, 4.6vw, 3.25rem);
+  margin-block-end: 2.2rem;
+}
+.cv-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .75rem 2rem; }
+.cv-header h1 { margin: 0; font: 400 clamp(2rem, 5.5vw, 3.15rem)/1.01 Georgia, serif; letter-spacing: -.047em; }
+.cv-header p { max-width: 55ch; margin: .55rem 0 0; }
+.cv-focus { font-weight: 650; }
+.cv-header address { display: grid; justify-items: start; row-gap: .27rem; font-size: .8rem; font-style: normal; overflow-wrap: anywhere; }
+
+.cv-sheet section { margin-top: 1.5rem; }
+.cv-sheet h2 { margin: 0; padding: .38rem 0; border-block-end: 1px solid var(--rule); font-size: .9rem; letter-spacing: .095em; text-transform: uppercase; }
+[lang="zh-CN"] .cv-sheet h2 { letter-spacing: .04em; }
+.cv-entry { display: grid; grid-template-columns: 6.95rem minmax(0, 1fr); gap: .35rem 1rem; padding-block: .62rem; }
+.cv-entry + .cv-entry { border-block-start: 1px solid var(--entry-rule); }
+.cv-entry > :is(time, .cv-period) { color: var(--muted); font: 600 .73rem/1.4 ui-monospace, Consolas, monospace; padding-top: .14rem; }
+.cv-entry h3 { margin: 0; font-size: 1rem; line-height: 1.3; }
+.cv-entry p, .cv-methods p { margin: .25rem 0 0; font-size: .91rem; }
+.cv-entry .cv-links { display: flex; flex-wrap: wrap; gap: .2rem .9rem; margin-top: .37rem; font-size: .78rem; overflow-wrap: anywhere; }
+.cv-practice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; }
+.cv-methods p { margin-top: .52rem; }
+
+@media screen and (max-width: 39rem) {
+  .cv-toolbar, .cv-sheet { width: min(calc(100% - 1.45rem), var(--sheet-width)); }
+  .cv-header { grid-template-columns: 1fr; }
+  .cv-header address { margin-top: .2rem; }
+  .cv-entry, .cv-practice { grid-template-columns: 1fr; }
+}
+
+@page { size: A4; margin: 10mm 13mm; }
+@media print {
+  :root {
+    color-scheme: light;
+    font-size: 10.25pt;
+    color: #000;
+    background: #fff;
+    --rule: #b9b9b9;
+    --muted: #484848;
+    --entry-rule: #e0e0e0;
+  }
+  .cv-toolbar { display: none; }
+  .cv-sheet { width: auto; margin: 0; padding: 0; border: 0; background: #fff; box-shadow: none; }
+  .cv-header { grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 1.5rem; }
+  .cv-header h1 { font-size: 28pt; }
+  .cv-header p { max-width: none; }
+  .cv-header address { font-size: .78rem; }
+  .cv-sheet section { margin-top: .6rem; }
+  .cv-sheet h2 { padding-block: .25rem; break-after: avoid; }
+  .cv-entry { grid-template-columns: 6.3rem minmax(0, 1fr); padding-block: .27rem; break-inside: avoid; }
+  .cv-entry p, .cv-methods p { line-height: 1.31; }
+  .cv-practice { break-inside: avoid; }
+}

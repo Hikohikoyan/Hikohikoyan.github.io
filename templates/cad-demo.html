@@ -1,0 +1,70 @@
+<section class="slide case-slide case-scene clearance-demo" id="geometry-demo" aria-labelledby="geometry-title">
+  <header class="case-hero">
+    <h2 id="geometry-title">$title</h2>
+    <p class="case-deck">$description</p>
+  </header>
+  <div class="cad-demo" data-cad-demo data-sample="$sample_data" data-origin="$drawing_origin" data-scale="$drawing_scale"
+       data-pass="$passed" data-fail="$failed" data-view-unavailable="$view_unavailable">
+    <figure class="cad-plan">
+      <div class="cad-viewport" id="cad-viewport">
+        <svg class="cad-drawing" viewBox="0 0 372 209" width="372" height="209" role="img" aria-labelledby="cad-plan-title cad-plan-description">
+          <title id="cad-plan-title">$stage</title>
+          <desc id="cad-plan-description">$stage_description</desc>
+          <defs>
+            <pattern id="cad-grid" width="11" height="11" patternUnits="userSpaceOnUse">
+              <path d="M11 0H0V11" fill="none" stroke="#303030" stroke-width=".6"/>
+            </pattern>
+            <pattern id="cad-hatch" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+              <path d="M0 0V6" stroke="#adadad" stroke-width="1.2"/>
+            </pattern>
+          </defs>
+          <path fill="url(#cad-grid)" d="M0 0H372V209H0z"/>
+          <path class="cad-frame" d="M10 25V10H25M347 199H362V184"/>
+          <rect x="$clear_x" y="28" width="$clear_width" height="$part_height" fill="url(#cad-hatch)"/>
+          <rect class="cad-stop" x="$stop_x" y="28" width="$stop_width" height="$part_height"/>
+          <path class="cad-part" data-cad-part transform="translate($moving_x 0)" d="M0 28H$part_width V$part_bottom H0V$tab_bottom H$tab_width V$tab_top H0Z"/>
+          <rect class="cad-target" x="$reference_x" y="28" width="$part_width" height="$part_height"/>
+          <path class="cad-extension" d="M$clear_x 163V183"/>
+          <path class="cad-extension" data-cad-edge d="M$tip_x $tab_bottom V183"/>
+          <line class="cad-dimension" data-cad-gap-line x1="$clear_x" y1="178" x2="$tip_x" y2="178"/>
+          <circle class="cad-dimension-point" cx="$clear_x" cy="178" r="2"/>
+          <circle class="cad-dimension-point" data-cad-gap-tip cx="$tip_x" cy="178" r="2"/>
+          <text class="cad-dimension-label" data-cad-annotation x="$gap_center" y="195" text-anchor="middle">$initial_gap mm</text>
+        </svg>
+        <canvas class="cad-canvas" data-cad-canvas aria-hidden="true" hidden></canvas>
+      </div>
+      <div class="cad-view-bar" data-cad-view-bar hidden>
+        <div class="cad-view-buttons" role="group" aria-label="$view_group">
+          <button type="button" data-cad-view-choice="plan" aria-controls="cad-viewport" aria-pressed="true">$view_plan</button>
+          <button type="button" data-cad-view-choice="three" aria-controls="cad-viewport" aria-pressed="false">$view_three</button>
+        </div>
+        <div class="cad-view-buttons" role="group" aria-label="$view_camera" data-cad-cameras hidden>
+          <button type="button" data-cad-camera="iso" aria-pressed="true">$view_iso</button>
+          <button type="button" data-cad-camera="top" aria-pressed="false">$view_top</button>
+        </div>
+        <span class="cad-view-status" data-cad-view-status role="status" hidden></span>
+      </div>
+      <figcaption class="cad-legend">
+        <span class="cad-key cad-key-part">$candidate</span>
+        <span class="cad-key cad-key-reference">$target</span>
+        <span class="cad-key cad-key-zone">$keep_clear</span>
+      </figcaption>
+    </figure>
+    <div class="cad-readout">
+      <dl class="cad-values">
+        <div><dt>$overlap</dt><dd data-cad-overlap>$initial_overlap%</dd></div>
+        <div><dt>$clearance</dt><dd data-cad-gap>$initial_gap mm</dd></div>
+      </dl>
+      <p class="cad-criterion">$rule ≥$minimum mm <span class="cad-result" data-cad-result>$passed</span></p>
+      <div class="cad-controls">
+        <label for="cad-shift">$offset <output for="cad-shift" data-cad-offset>0.0 mm</output></label>
+        <input id="cad-shift" type="range" min="0" max="$offset_max" step="$step" value="0" disabled>
+        <div class="cad-presets">
+          <button type="button" data-cad-preset="start" aria-label="$before" aria-pressed="true" disabled><span class="cad-preset-long">$before</span><span class="cad-preset-short" aria-hidden="true">A</span></button>
+          <button type="button" data-cad-preset="end" aria-label="$after" aria-pressed="false" disabled><span class="cad-preset-long">$after</span><span class="cad-preset-short" aria-hidden="true">B</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="cad-caption">$caption <a href="$dimensions_url" download>$sample ↓</a></p>
+</section>

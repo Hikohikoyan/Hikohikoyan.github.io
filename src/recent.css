@@ -1,0 +1,189 @@
+.recent-preview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.32rem, 1vw, .75rem);
+  list-style: none;
+  margin: 0;
+  padding: clamp(.5rem, 1.65vw, 1.2rem);
+}
+
+.recent-preview li {
+  display: grid;
+  align-content: start;
+  gap: .45rem;
+  text-align: center;
+  font: .68rem/1.2 var(--wall-type-mono);
+  color: #dadfde;
+}
+
+.recent-preview img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  border: 1px solid #ffffff26;
+  background: #141b20;
+  border-radius: .18rem;
+}
+
+.recent-document {
+  background: #111213;
+  scroll-padding-block-start: calc(var(--bar-height) + 1rem);
+}
+
+.recent-ledger {
+  inline-size: min(100%, 78rem);
+  margin-inline: auto;
+  padding: calc(var(--bar-height) + clamp(1.5rem, 4vw, 3.75rem)) var(--edge) clamp(2.5rem, 7vw, 5.75rem);
+  color: #eeeeea;
+}
+
+.recent-heading {
+  max-inline-size: 51rem;
+  margin-block-end: clamp(1.5rem, 4vw, 3rem);
+}
+
+.recent-heading h1,
+.recent-record h2,
+.recent-lab h2 {
+  margin: 0;
+  line-height: 1.16;
+  text-wrap: pretty;
+  letter-spacing: -.025em;
+}
+
+.recent-heading h1 { font-size: clamp(1.55rem, 3.3vw, 2.65rem); }
+.recent-heading > p { margin: .7rem 0 0; }
+
+.recent-record {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2.5rem);
+  align-items: center;
+  padding-block: clamp(1rem, 3vw, 2.1rem);
+  border-block-start: 1px solid #ffffff3b;
+}
+
+.recent-record figure {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  border: 1px solid #ffffff24;
+  border-radius: .24rem;
+  background: #181a1c;
+}
+
+.recent-record figure img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.recent-record h2,
+.recent-lab h2 { font-size: clamp(1.2rem, 2.25vw, 1.85rem); }
+
+.recent-meta,
+.recent-lut-note {
+  color: #bfc9c8;
+  font: .75rem/1.5 var(--mono);
+}
+
+.recent-meta { display: flex; flex-wrap: wrap; gap: .18rem .75rem; margin: 0 0 .58rem; }
+.recent-role { margin: .57rem 0 .35rem; color: #e4e5e2; font-weight: 600; }
+.recent-detail { margin: .37rem 0 .7rem; color: #c6cbca; }
+
+.recent-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem 1.05rem;
+  margin: .45rem 0 0;
+}
+
+.recent-links a {
+  display: inline-flex;
+  gap: .3rem;
+  align-items: center;
+  min-block-size: 2.5rem;
+  color: #d9e7e5;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  font-size: .85rem;
+}
+
+.recent-links a:is(:hover, :focus-visible) { color: #fff; }
+
+.recent-lab {
+  max-inline-size: 56rem;
+  margin: clamp(1.75rem, 4vw, 3rem) auto 0;
+  padding: clamp(.9rem, 3vw, 1.75rem);
+  background: #181b1e;
+  border: 1px solid #ffffff3b;
+  border-radius: .35rem;
+}
+
+.recent-lab > p { margin: .65rem 0; }
+.recent-lab [hidden] { display: none; }
+
+.recent-lut-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  align-items: center;
+  margin-block: .75rem;
+}
+
+.recent-lut-controls button {
+  min-block-size: 2.75rem;
+  padding: .4rem .75rem;
+  border: 1px solid #a9b5b94d;
+  border-radius: .25rem;
+  background: #23292d;
+  color: inherit;
+  font: inherit;
+  font-size: .87rem;
+  cursor: pointer;
+}
+
+.recent-lut-controls button[aria-pressed='true'] {
+  border-color: #c9dbd6;
+  background: #354341;
+}
+
+.recent-lut-controls output {
+  margin-inline-start: auto;
+  font: 600 clamp(.8rem, 1.7vw, 1rem)/1.35 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: #c1eedf;
+}
+
+.recent-lut-still { display: block; max-inline-size: 100%; block-size: auto; }
+.recent-lut-plot { position: relative; }
+.recent-lab canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: clamp(4rem, 13vw, 8rem);
+  image-rendering: pixelated;
+  border: 1px solid #ffffff38;
+}
+.recent-lut-plot [data-lut-markers] {
+  position: absolute;
+  inset: 1px;
+  pointer-events: none;
+}
+.recent-lut-plot [data-lut-markers] span {
+  position: absolute;
+  inline-size: 3px;
+  block-size: 3px;
+  border-radius: 50%;
+  background: #deefe9;
+  transform: translate(-50%, -50%);
+}
+
+.recent-lut-note { display: flex; flex-wrap: wrap; gap: .22rem 1rem; }
+
+@media (max-width: 47rem) {
+  .recent-record { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,47 @@
+# Use published project evidence and general techniques from the public notes.
+# Section 0 precedes the first H2; paragraphs start at 1 within each section.
+
+[[excerpt]]
+article = "cad-revision-evidence"
+section = 0
+paragraph = 1
+
+[[excerpt]]
+article = "why-aggregate-scores-mislead"
+section = 2
+paragraph = 1
+
+[[excerpt]]
+article = "nanite-foliage-assets"
+section = 1
+paragraph = 1
+
+[[excerpt]]
+article = "houdini-engine-cpp-contribution"
+section = 4
+paragraph = 1
+
+[[excerpt]]
+article = "ink-wash-edge-controls"
+section = 1
+paragraph = 1
+
+[[excerpt]]
+article = "virtual-camera-framing"
+section = 0
+paragraph = 1
+
+[[excerpt]]
+article = "reading-hlsl"
+section = 1
+paragraph = 1
+
+[[excerpt]]
+article = "cad-revision-evidence"
+section = 2
+paragraph = 1
+
+[[excerpt]]
+article = "virtual-camera-framing"
+section = 3
+paragraph = 1

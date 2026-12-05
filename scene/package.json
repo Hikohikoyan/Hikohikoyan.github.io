@@ -1,0 +1,14 @@
+{
+  "name": "hiko-portfolio-scenes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild cad-clearance-view.js --bundle --format=iife --target=es2020 --minify --legal-comments=eof --outfile=../src/cad-clearance-view.bundle.js && esbuild thought-carousel.js --bundle --format=iife --target=es2020 --minify --legal-comments=eof --outfile=../src/thought-carousel.bundle.js"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
