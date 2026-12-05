@@ -1,0 +1,16 @@
+# Curated bilingual rotations for the technical blog. Each schematic depicts the note's own method or data.
+
+[[houdini-engine-cpp-contribution]]
+path = "/assets/covers/nanite-triangulated.webp"
+en = "Traced leaf at 794 faces · Nanite Tree Pipeline, Jiayao Zhang and Hiko, CC BY-SA 4.0"
+zh = "Houdini 描边三角化后为 794 面 · Nanite Tree Pipeline，Jiayao Zhang 与 Hiko，CC BY-SA 4.0"
+
+[[houdini-engine-cpp-contribution]]
+path = "/assets/covers/nanite-reduced25.webp"
+en = "The same leaf simplified to 197 faces · Nanite Tree Pipeline, Jiayao Zhang and Hiko, CC BY-SA 4.0"
+zh = "相同叶片简化为 197 面 · Nanite Tree Pipeline，Jiayao Zhang 与 Hiko，CC BY-SA 4.0"
+
+[[houdini-engine-cpp-contribution]]
+path = "/assets/covers/nanite-leaf-mesh.webp"
+en = "Silhouette overlay before and after simplification · Nanite Tree Pipeline, Jiayao Zhang and Hiko, CC BY-SA 4.0"
+zh = "简化前后叶缘叠图 · Nanite Tree Pipeline，Jiayao Zhang 与 Hiko，CC BY-SA 4.0"

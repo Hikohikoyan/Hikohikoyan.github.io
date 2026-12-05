@@ -1,0 +1,101 @@
+<!-- preview:cad -->
+<div class="card-preview" data-card-preview="cad">
+  <fieldset class="cp-switch">
+    <legend class="cp-visually-hidden">对比 CAD30 的两个版本</legend>
+    <label><input type="radio" name="cp-cad-view" value="compare" data-card-preview-status="CAD30 基座空腔占用。初版 37.70 立方毫米，未通过。修订版 0.00 立方毫米，通过。" checked><span>对照</span></label>
+    <label><input type="radio" name="cp-cad-view" value="base" data-card-preview-status="CAD30 初版。基座空腔内有 37.70 立方毫米材料，未通过。"><span>初版</span></label>
+    <label><input type="radio" name="cp-cad-view" value="alternate" data-card-preview-status="CAD30 修订版。基座空腔内无占用材料，通过。"><span>修订版</span></label>
+  </fieldset>
+  <div class="cp-stage cp-compare-stage">
+    <figure class="cp-proof" data-proof="base">
+      <div class="cp-proof-image"><img src="$assets/gallery/cad30-initial.webp" width="1200" height="820" alt="CAD30 初版的金属底座和立柱，橙红色标出受占用的基座空腔。" fetchpriority="high" decoding="async"></div>
+      <figcaption>
+        <span class="cp-proof-label">初版</span>
+        <strong class="cp-proof-value cp-fail">37.70 <small>mm³</small></strong><span class="cp-proof-verdict cp-fail">未通过</span>
+      </figcaption>
+    </figure>
+    <figure class="cp-proof" data-proof="alternate">
+      <div class="cp-proof-image"><img src="$assets/gallery/cad30-feedback.webp" width="1200" height="820" alt="CAD30 修订版新增上盖，蓝绿色圆环标出已经留空的基座区域。" fetchpriority="high" decoding="async"></div>
+      <figcaption>
+        <span class="cp-proof-label">修订版</span>
+        <strong class="cp-proof-value cp-pass">0.00 <small>mm³</small></strong><span class="cp-proof-verdict cp-pass">通过</span>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="cp-caption">CAD30 基座空腔占用 · Hard-CAD Cycles 渲染与存档实测</p>
+  <span class="cp-visually-hidden" role="status" data-card-preview-live></span>
+</div>
+
+<!-- preview:nanite -->
+<div class="card-preview" data-card-preview="nanite">
+  <fieldset class="cp-switch">
+    <legend class="cp-visually-hidden">对比 Nanite 网格简化前后</legend>
+    <label><input type="radio" name="cp-nanite-view" value="compare" data-card-preview-status="Houdini 同一片叶子网格。原始三角网格 794 个多边形；25% 目标下保留 197 个。" checked><span>对照</span></label>
+    <label><input type="radio" name="cp-nanite-view" value="base" data-card-preview-status="原始三角网格，794 个多边形。"><span>原始网格</span></label>
+    <label><input type="radio" name="cp-nanite-view" value="alternate" data-card-preview-status="目标保留 25%，得到 197 个多边形。"><span>25% 目标</span></label>
+  </fieldset>
+  <div class="cp-stage cp-compare-stage">
+    <figure class="cp-proof" data-proof="base">
+      <div class="cp-proof-image"><img src="$assets/covers/nanite-triangulated.webp" width="861" height="861" alt="原始叶片三角线框与 Houdini 多边形计数。" loading="lazy" decoding="async"></div>
+      <figcaption>
+        <span class="cp-proof-label">原始三角网格</span>
+        <strong class="cp-proof-value ">794 <small>面</small></strong>
+      </figcaption>
+    </figure>
+    <figure class="cp-proof" data-proof="alternate">
+      <div class="cp-proof-image"><img src="$assets/covers/nanite-reduced25.webp" width="779" height="779" alt="同一片叶子经过 NaniteTree 减面后的三角线框。" loading="lazy" decoding="async"></div>
+      <figcaption>
+        <span class="cp-proof-label">25% 目标</span>
+        <strong class="cp-proof-value ">197 <small>面</small></strong>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="cp-caption">同一片叶子 · Houdini 截图 · NaniteTree，CC BY-SA 4.0</p>
+  <span class="cp-visually-hidden" role="status" data-card-preview-live></span>
+</div>
+
+<!-- preview:hlsl -->
+<div class="card-preview" data-card-preview="hlsl">
+  <fieldset class="cp-switch">
+    <legend class="cp-visually-hidden">选择一条着色器改写规则</legend>
+    <label><input type="radio" name="cp-hlsl-view" value="base" data-card-preview-status="rcp(x) 改写为 1 除以 x。" checked><span><code>rcp</code></span></label>
+    <label><input type="radio" name="cp-hlsl-view" value="alternate" data-card-preview-status="rsqrt(x) 改写为 1 除以 x 的平方根。"><span><code>rsqrt</code></span></label>
+  </fieldset>
+  <div class="cp-stage cp-trace-stage">
+    <div class="cp-trace">
+      <dl><dt>输入指令</dt><dd class="cp-base"><code>rcp(x)</code></dd><dd class="cp-alternate"><code>rsqrt(x)</code></dd></dl>
+      <span class="cp-trace-line" aria-hidden="true"></span>
+      <dl><dt>检查用表达式</dt><dd class="cp-base"><code>1 / x</code></dd><dd class="cp-alternate"><code>1 / sqrt(x)</code></dd></dl>
+    </div>
+  </div>
+  <p class="cp-caption">TechArtTools · ReadHLSL.py · e8837fd</p>
+  <span class="cp-visually-hidden" role="status" data-card-preview-live></span>
+</div>
+
+<!-- preview:camera -->
+<div class="card-preview" data-card-preview="camera">
+  <fieldset class="cp-switch">
+    <legend class="cp-visually-hidden">比较主体构图不变时的两组焦距和机位</legend>
+    <label><input type="radio" name="cp-camera-view" value="compare" data-card-preview-status="主体固定占画幅宽 34%。后窗从主体宽的 0.68 倍变为 1.00 倍。" checked><span>对照</span></label>
+    <label><input type="radio" name="cp-camera-view" value="base" data-card-preview-status="35 毫米，距离 4.60 米。主体占画幅宽 34%，后窗为主体宽的 0.68 倍。"><span>35 mm</span></label>
+    <label><input type="radio" name="cp-camera-view" value="alternate" data-card-preview-status="70 毫米，距离 9.20 米。主体占画幅宽 34%，后窗为主体宽的 1.00 倍。"><span>70 mm</span></label>
+  </fieldset>
+  <div class="cp-stage cp-compare-stage">
+    <figure class="cp-proof" data-proof="base">
+      <div class="cp-proof-image"><img src="$assets/gallery/camera-optics-35.webp" width="960" height="600" alt="35 毫米的模拟画面中，前景照片保持固定大小，后窗显得较窄。" loading="lazy" decoding="async"></div>
+      <figcaption>
+        <span class="cp-proof-label">35 mm · 4.60 m</span>
+        <strong class="cp-proof-value ">0.68×</strong>
+      </figcaption>
+    </figure>
+    <figure class="cp-proof" data-proof="alternate">
+      <div class="cp-proof-image"><img src="$assets/gallery/camera-optics-70.webp" width="960" height="600" alt="70 毫米的模拟画面中，前景照片的大小不变，后窗在画面中变宽。" loading="lazy" decoding="async"></div>
+      <figcaption>
+        <span class="cp-proof-label">70 mm · 9.20 m</span>
+        <strong class="cp-proof-value ">1.00×</strong>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="cp-caption">后窗 / 主体宽 · 主体占画幅宽 34% · Hiko 摄影与模拟场景</p>
+  <span class="cp-visually-hidden" role="status" data-card-preview-live></span>
+</div>

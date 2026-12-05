@@ -1,0 +1,37 @@
+.wall-page {
+  isolation: isolate;
+}
+
+.wall-page::before,
+[data-wall-atmosphere] {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.wall-page::before {
+  z-index: -2;
+  content: "";
+  background:
+    radial-gradient(ellipse at 14% 21%, #252729 0%, #171819 22%, transparent 53%),
+    radial-gradient(ellipse at 84% 86%, #2b2d2e 0%, #18191a 20%, transparent 51%),
+    radial-gradient(ellipse at 57% 33%, #171819 0%, #101112 42%, #090a0b 85%);
+}
+
+[data-wall-atmosphere] {
+  display: block;
+  visibility: hidden;
+}
+
+[data-wall-atmosphere][data-atmosphere-ready] {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  [data-wall-atmosphere] {
+    display: none;
+  }
+}

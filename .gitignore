@@ -1,0 +1,7 @@
+/site/
+/.build-files.json
+/.venv/
+/__pycache__/
+/qa/
+/hiko-portfolio-v2-pages.zip
+/hiko-portfolio-v2-github-source.zip

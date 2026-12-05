@@ -1,0 +1,317 @@
+[data-career] {
+  --career-ink: #f0f0f0;
+  --career-muted: #bfc2c4;
+  --career-line: #aeb1b347;
+  --career-line-strong: #d4d7d87d;
+  --career-glass: linear-gradient(153deg, #242627, #141516 62%, #101112);
+}
+
+.career-heading {
+  align-items: end;
+  border-block-start: 1px solid var(--career-line-strong);
+  display: grid;
+  gap: 0.5rem 2rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-block: 0.8rem clamp(0.8rem, 2.8vh, 1.6rem);
+}
+
+.career-heading h2 {
+  font: 400 clamp(1.6rem, 3.1vw, 2.6rem)/1.07 var(--face, Georgia, serif);
+  grid-column: 1;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.career-heading p {
+  color: var(--career-muted);
+  font-size: 0.9rem;
+  grid-column: 1;
+  line-height: 1.55;
+  margin: 0.42rem 0 0;
+  max-inline-size: 58ch;
+}
+
+.career-heading a,
+.career-links a,
+.career-back {
+  align-content: center;
+  align-items: center;
+  border-block-end: 1px solid var(--career-line-strong);
+  font-size: 0.84rem;
+  font-weight: 620;
+  min-block-size: 2.75rem;
+  overflow-wrap: anywhere;
+}
+
+.career-print {
+  display: inline-flex;
+  gap: 0.32rem;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  justify-self: end;
+}
+
+.career-layout {
+  align-items: start;
+  display: grid;
+  gap: clamp(0.75rem, 2.15vw, 2.2rem);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.career-index,
+.career-reader,
+.career-panel {
+  min-inline-size: 0;
+}
+
+.career-index,
+.career-panel {
+  scroll-margin-block-start: 0.45rem;
+}
+
+.career-index {
+  background: linear-gradient(158deg, #242627, #131415 75%);
+  border: 1px solid var(--career-line);
+  box-shadow: inset 0 1px #fff1, 0 1rem 3rem #0003;
+}
+
+.career-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.35rem;
+  padding: 0.62rem 0.7rem;
+}
+
+.career-filters button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2rem;
+  color: var(--career-muted);
+  cursor: pointer;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  min-block-size: 2.35rem;
+  padding: 0.38rem 0.65rem;
+}
+
+.career-filters button:is(:hover, [aria-pressed='true']) {
+  background: #d8dbdf1b;
+  border-color: var(--career-line);
+  color: var(--career-ink);
+}
+
+.career-entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-career-ready] .career-entries {
+  max-block-size: clamp(11rem, 32svh, 17rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-color: #666a6d transparent;
+  scrollbar-width: thin;
+}
+
+.career-entries [data-career-row] {
+  border-block-start: 1px solid var(--career-line);
+}
+
+.career-entries [data-career-entry] {
+  align-items: baseline;
+  border-inline-start: 2px solid transparent;
+  display: grid;
+  gap: 0.18rem 0.55rem;
+  grid-template-columns: minmax(5.35rem, 0.48fr) minmax(0, 1fr);
+  min-block-size: 3.05rem;
+  padding: 0.57rem clamp(0.49rem, 1.4vw, 0.93rem);
+}
+
+.career-entries [data-career-entry]:is(:hover, :focus-visible, [aria-current='true']) {
+  background-color: #d8dbdf16;
+  border-inline-start-color: #c2c5c8;
+}
+
+.career-entries [data-career-entry]:focus-visible {
+  outline-offset: -2px;
+}
+
+.career-entries :is(time, .career-entry-date, .career-entry-type) {
+  color: var(--career-muted);
+  font: 0.72rem/1.4 var(--mono, monospace);
+}
+
+.career-entries strong {
+  font-size: 0.88rem;
+  font-weight: 630;
+  line-height: 1.35;
+}
+
+.career-entry-type {
+  grid-column: 2;
+}
+
+.career-panel {
+  background: var(--career-glass);
+  border: 1px solid var(--career-line);
+  box-shadow: inset 0 1px #fff1, 0 1rem 3rem #0004;
+  color: var(--career-ink);
+  padding: clamp(1rem, 3vw, 2.35rem);
+}
+
+.career-panel + .career-panel:not([hidden]) {
+  margin-block-start: 1rem;
+}
+
+[data-career-ready] .career-panel {
+  min-block-size: clamp(15rem, 48svh, 31rem);
+}
+
+[data-career-ready] .career-panel + .career-panel {
+  margin-block-start: 0;
+}
+
+.career-panel h3 {
+  font: 400 clamp(1.45rem, 2.75vw, 2.45rem)/1.12 var(--face, Georgia, serif);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.7rem;
+  overflow-wrap: anywhere;
+}
+
+.career-panel h3:focus {
+  outline: none;
+}
+
+.career-panel .career-meta {
+  color: var(--career-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font: 0.75rem/1.45 var(--mono, monospace);
+  gap: 0.15rem 0.8rem;
+  margin: 0 0 0.58rem;
+}
+
+.career-panel p,
+.career-body li {
+  font-size: 0.97rem;
+  line-height: 1.62;
+  max-inline-size: 65ch;
+}
+
+.career-panel p {
+  margin: 0.7rem 0;
+}
+
+.career-panel .career-intro {
+  font-weight: 600;
+}
+
+.career-body a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.career-body h4 {
+  margin-block: 1.3rem 0.5rem;
+  font-size: 0.92rem;
+}
+
+.career-body blockquote {
+  margin: 0.7rem 0 1.15rem;
+  border-inline-start: 1px solid var(--career-line);
+  padding-inline-start: clamp(0.6rem, 2vw, 1rem);
+}
+
+.career-body blockquote > :first-child { margin-block-start: 0; }
+.career-body blockquote > :last-child { margin-block-end: 0; }
+
+.career-panel figure {
+  margin: 1rem 0;
+}
+
+.career-panel img {
+  background: #111;
+  border: 1px solid var(--career-line);
+  display: block;
+  max-block-size: min(48svh, 25rem);
+  object-fit: contain;
+  object-position: center;
+  width: 100%;
+}
+
+.career-panel figcaption {
+  color: var(--career-muted);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  padding-block-start: 0.42rem;
+}
+
+.career-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.27rem 1.1rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.career-links a {
+  display: inline-flex;
+}
+
+.career-links p {
+  margin: 0;
+}
+
+.career-heading a:hover,
+.career-links a:hover,
+.career-back:hover {
+  border-block-end-color: var(--career-ink);
+}
+
+.career-back {
+  display: none;
+  margin-block-start: 0.7rem;
+}
+
+[data-career]:not([data-career-ready]) .career-panel:target {
+  border-color: var(--career-line-strong);
+}
+
+[data-career] [hidden] {
+  display: none;
+}
+
+@media (max-width: 35rem) {
+  .career-heading {
+    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .career-print {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 47rem) {
+  [data-career-ready] .career-back {
+    display: inline-grid;
+  }
+
+  .career-filters button {
+    min-block-size: 2.55rem;
+  }
+}
+
+@media (min-width: 47.001rem) {
+  .career-layout {
+    grid-template-columns: minmax(13.25rem, 0.82fr) minmax(0, 1.65fr);
+  }
+
+  [data-career-ready] .career-entries {
+    max-block-size: min(59svh, 38rem);
+  }
+}

@@ -1,0 +1,198 @@
+# Three views per article. Plates with a path use an approved local asset.
+# Plates with nodes are schematics based on the methods described in the article.
+
+[[cad-revision-evidence]]
+path = "/assets/gallery/cad-clearance.webp"
+en = "Local clearance before and after a revision · illustrative portfolio example"
+zh = "修订前后的局部间隙 · 本站教学示意"
+
+[[cad-revision-evidence]]
+layout = "compare"
+en = "Apply one requirement to both versions"
+zh = "用同一项要求检查两个版本"
+nodes_en = ["Original model · check the selected region", "Revised model · check the same region"]
+nodes_zh = ["初版 · 检查指定区域", "修订版 · 检查同一区域"]
+
+[[cad-revision-evidence]]
+en = "What goes in the review record"
+zh = "复核记录保留什么"
+nodes_en = ["Requirement", "Geometry checked", "Result by revision", "Information needed to repeat the check"]
+nodes_zh = ["检查要求", "被检查的几何", "各版本的结果", "复测所需信息"]
+
+[[from-tool-user-to-maintainer]]
+path = "/assets/gallery/hlsl-instruction.webp"
+en = "Writing rcp(x) as 1 / x · Hiko's public HLSL reader"
+zh = "将 rcp(x) 展开为 1 / x · Hiko 的公开 HLSL 读取器"
+
+[[from-tool-user-to-maintainer]]
+en = "Inspect an unfamiliar editor action"
+zh = "检查一项陌生的编辑器操作"
+nodes_en = ["Search for create blueprint", "Read the blueprint.create schema", "Check required name and parent class"]
+nodes_zh = ["搜索 create blueprint", "查看 blueprint.create 的参数定义", "核对必填名称与父类"]
+
+[[from-tool-user-to-maintainer]]
+en = "Evidence for a fork change"
+zh = "判断分支改动是否值得维护"
+nodes_en = ["Keep a starting asset", "Record the operation", "Show the result and compiler output when relevant"]
+nodes_zh = ["保留起始资产", "记录操作", "展示结果，必要时附上编译输出"]
+
+[[ink-wash-edge-controls]]
+path = "/assets/gallery/ink-outline-study.webp"
+en = "Three approaches to ink outlines · procedural study from the portfolio"
+zh = "三组水墨描边对照 · 本站程序化示意"
+
+[[ink-wash-edge-controls]]
+en = "Shade hair along the direction of the strokes"
+zh = "沿着笔触方向给发束着色"
+nodes_en = ["Set the anisotropic ramp", "Keep base color fixed", "Composite ambient occlusion for strand overlap"]
+nodes_zh = ["设置各向异性 Ramp", "固定固有色", "叠加环境遮蔽，交代发束重叠"]
+
+[[ink-wash-edge-controls]]
+layout = "compare"
+en = "Two signals for the post-process outline"
+zh = "后处理描边的两个信号"
+nodes_en = ["Depth difference · layer boundaries", "World-normal difference · turning surfaces"]
+nodes_zh = ["邻域深度差 · 图层断开处", "世界法线差 · 曲面转折处"]
+
+[[nanite-foliage-assets]]
+path = "/assets/covers/nanite-leaf-mesh.webp"
+en = "Mesh overlay before and after simplification · Nanite Tree Pipeline · Jiayao Zhang and Hiko · CC BY-SA 4.0"
+zh = "简化前后的叶片网格叠加 · Nanite Tree Pipeline · Jiayao Zhang 与 Hiko · CC BY-SA 4.0"
+
+[[nanite-foliage-assets]]
+path = "/assets/gallery/nanite-generated-leaves.webp"
+en = "Generated leaf geometry · Nanite Tree Pipeline · Jiayao Zhang and Hiko · CC BY-SA 4.0"
+zh = "从叶片卡片转换出的几何 · Nanite Tree Pipeline · Jiayao Zhang 与 Hiko · CC BY-SA 4.0"
+
+[[nanite-foliage-assets]]
+layout = "compare"
+en = "The two workflows in the public demo"
+zh = "公开演示对比的两套流程"
+nodes_en = ["Generated leaf geometry + opaque material", "Conventional leaf geometry + masked material"]
+nodes_zh = ["生成叶片几何＋不透明材质", "传统叶片几何＋裁切遮罩材质"]
+
+[[reading-hlsl]]
+path = "/assets/gallery/hlsl-instruction.webp"
+en = "Shader instruction expanded for inspection · illustrated from TechArtTools commit e8837fd"
+zh = "展开着色指令以便阅读 · 依据 TechArtTools 提交 e8837fd 绘制"
+
+[[reading-hlsl]]
+en = "Extract declarations before tracing calculations"
+zh = "追踪计算前先找出声明"
+nodes_en = ["Scan the shader source", "Collect cbuffer, sampler and struct matches", "Keep unique declarations"]
+nodes_zh = ["扫描 Shader 源文本", "收集 cbuffer、sampler 和 struct", "对声明去重"]
+
+[[reading-hlsl]]
+layout = "compare"
+en = "Two inspection rewrites"
+zh = "两个便于检查的指令展开"
+nodes_en = ["rcp(x) → 1 / x", "rsqrt(x) → 1 / sqrt(x)"]
+nodes_zh = ["rcp(x) → 1 / x", "rsqrt(x) → 1 / sqrt(x)"]
+
+[[stylized-lighting-balance]]
+path = "/assets/photos/sunlit-passage.webp"
+en = "Sunlit passage and deep shadow · lighting reference photograph by Hiko"
+zh = "日照亮边与深阴影交界的通道 · 光影参照，Hiko 原摄"
+
+[[stylized-lighting-balance]]
+layout = "compare"
+en = "Lighting roles in the scene"
+zh = "场景中两类灯光的职责"
+nodes_en = ["Key · shape, highlight and rim direction", "Fill · shadow readability and color tone"]
+nodes_zh = ["主光 · 形体、高光和轮廓方向", "补光 · 暗部可读性和整体色调"]
+
+[[stylized-lighting-balance]]
+en = "Compare lighting with the material held fixed"
+zh = "固定材质后对比灯光"
+nodes_en = ["Fix exposure and base material", "Toggle the key and fill independently", "Review diffuse, specular and shadow transitions"]
+nodes_zh = ["固定曝光和基础材质", "分别开关主光和补光", "检查漫反射、高光和阴影过渡"]
+
+[[stylized-scene-pipeline]]
+path = "/assets/photos/tree-and-facade.webp"
+en = "Silhouetted leaves against a building facade · composition reference photograph by Hiko"
+zh = "立面前的叶片剪影 · 构图参照，Hiko 原摄"
+
+[[stylized-scene-pipeline]]
+en = "Turn the reference into asset and shading decisions"
+zh = "把参考图分解成模型和着色决策"
+nodes_en = ["Light and dark masses", "Silhouettes tested at camera scale", "Normal tint and roughness transitions"]
+nodes_zh = ["明暗大块", "在实际镜头尺度下看剪影", "法线方向着色与粗糙度过渡"]
+
+[[stylized-scene-pipeline]]
+layout = "compare"
+en = "Review both stages from one camera"
+zh = "用同一相机复核两个阶段"
+nodes_en = ["Blockout · identify the original focal point", "Shaded scene · check reflections and busy edges"]
+nodes_zh = ["白盒 · 找到构图原有的焦点", "着色场景 · 检查反射和过密的边缘"]
+
+[[vertex-animation-textures]]
+path = "/assets/gallery/vat-sampling-study.webp"
+en = "Frame rows, vertex columns and texel centers · VAT addressing illustrated from the technical note"
+zh = "帧所在行、顶点列与纹素中心 · 依据技术笔记绘制的 VAT 寻址示意"
+
+[[vertex-animation-textures]]
+en = "Reconstruct position from the texture"
+zh = "从贴图还原顶点位置"
+nodes_en = ["Frame index + vertex index", "Sample the texel center", "Decode the stored position range", "Compare against the source frame"]
+nodes_zh = ["帧索引＋顶点索引", "在纹素中心采样", "按记录的范围解码位置", "与源模拟帧对照"]
+
+[[vertex-animation-textures]]
+layout = "compare"
+en = "What changes when topology varies"
+zh = "拓扑变化会改变什么"
+nodes_en = ["Fixed topology · known vertex correspondence", "Changing topology · reserved slots can hold unrelated surfaces"]
+nodes_zh = ["固定拓扑 · 顶点可逐一对应", "可变拓扑 · 同一槽位可能装入无关的表面"]
+
+[[virtual-camera-framing]]
+path = "/assets/gallery/camera-focal.webp"
+en = "Matched subject framing under two focal-length and distance setups · portfolio lens experiment"
+zh = "主体在画面中大小相同的两组焦段与距离 · 本站镜头实验"
+
+[[virtual-camera-framing]]
+layout = "compare"
+en = "Match subject size while moving the camera"
+zh = "改变机位，让主体在画面中保持同样大小"
+nodes_en = ["Wider field of view · move closer", "Narrower field of view · move away"]
+nodes_zh = ["宽视场角 · 机位靠近", "窄视场角 · 机位后退"]
+
+[[virtual-camera-framing]]
+en = "Save enough information to repeat the shot"
+zh = "保存复现镜头所需的设置"
+nodes_en = ["Camera pose", "Field of view and measurement axis", "Aspect ratio", "Reference frame"]
+nodes_zh = ["相机位姿", "视场角和测量轴", "画幅比例", "参考画面"]
+
+[[wave-field-rendering]]
+path = "/assets/covers/wave-field.webp"
+en = "The portfolio wave field · live WebGL capture"
+zh = "站点中的交互波场 · WebGL 实时画面截帧"
+
+[[wave-field-rendering]]
+en = "Advance one simulation step"
+zh = "更新一次波场"
+nodes_en = ["Current and previous heights", "Read four neighbors per cell", "Update the damped 192 × 192 grid", "Swap the GPU state textures"]
+nodes_zh = ["当前与上一时刻的高度", "每格读取四个邻居", "更新 192 × 192 阻尼网格", "交换 GPU 状态纹理"]
+
+[[wave-field-rendering]]
+layout = "compare"
+en = "Three views of the same simulation state"
+zh = "同一模拟状态的三种视图"
+nodes_en = ["Surface · displaced mesh", "Height · scalar field", "Normals · local surface direction"]
+nodes_zh = ["表面 · 网格位移", "高度 · 标量场", "法线 · 局部表面方向"]
+
+[[why-aggregate-scores-mislead]]
+path = "/assets/resources/cad15-overlap-cut.webp"
+en = "cad15 overall overlap and side-cut occupancy · published Hard-CAD §6.4 values with schematic geometry"
+zh = "cad15 整体重叠与侧切区域的材料占用 · Hard-CAD §6.4 实测值与示意几何"
+
+[[why-aggregate-scores-mislead]]
+layout = "compare"
+en = "Two readings from the same cad15 revision"
+zh = "cad15 同一次修订的两项读数"
+nodes_en = ["Whole-model overlap · 0.229885 → 0.230011", "Material in required side cut · 0 → 28.27 mm³; failed"]
+nodes_zh = ["整体重叠 · 0.229885 → 0.230011", "指定侧切内的材料 · 0 → 28.27 mm³，未通过"]
+
+[[why-aggregate-scores-mislead]]
+en = "Keep the required cut in the comparison"
+zh = "在对照中保留必须留空的侧切"
+nodes_en = ["Identify the region that must stay empty", "Measure occupancy in both revisions", "Keep the local result alongside the overlap score"]
+nodes_zh = ["标明必须留空的区域", "测量两个版本的占用量", "把局部结果和整体重叠分数一起记录"]

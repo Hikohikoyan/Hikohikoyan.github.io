@@ -1,0 +1,59 @@
+[hard-cad]
+lead_zh = "我把建模要求写成可复跑的局部几何检查，负责研究方法、数据分析和验证。"
+lead_en = "I was first author of Hard-CAD. I defined checks for requirements such as keeping a cut clear after a revision."
+feature_zh = "两个版本共用同一坐标系和判定阈值。研究覆盖 30 项任务、41 对修订。"
+feature_en = "Both versions use the same coordinate frame and threshold. The study covers 30 briefs and 41 revision pairs."
+
+[nanite-tree]
+lead_zh = "我与合作者用遮罩重建叶片网格。我编写使用指南，并提交 Houdini 19 的 C++ 减面改动。"
+lead_en = "We rebuilt leaf meshes from opacity cards. I wrote the workflow guide and contributed C++ simplification changes for Houdini 19."
+feature_zh = "同一片叶子从 794 面减到 197 面，可直接切换原始截图。"
+feature_en = "Compare the original Houdini captures of the same leaf at 794 and 197 faces."
+
+[reading-hlsl]
+lead_zh = "我写了一个 Python 读取器，先找出着色器输入，再展开一条指令。"
+lead_en = "I wrote a Python reader to trace where an HLSL instruction gets its inputs."
+feature_zh = "提取常量缓冲区、采样器和结构体，把 rcp(x) 展开成 1 / x。"
+feature_en = "Extract constant buffers, samplers, and structures. Read rcp(x) as 1 / x."
+
+[virtual-camera-framing]
+lead_zh = "我用一组控制变量的相机对照，区分焦距和机位对画面的影响。"
+lead_en = "I built a controlled camera comparison to separate the effects of focal length and camera position."
+feature_zh = "锁住主体在画面里的大小，再观察背景的比例与遮挡。"
+feature_en = "At the same foreground size, the rear window appears wider in the 70 mm view."
+
+[thumbnail-helper]
+lead_zh = "我写了一个 Unreal Editor 插件，把资产缩略图生成放进编辑流程。"
+lead_en = "I built an Unreal Editor plugin that generates asset thumbnails within the editing workflow."
+feature_zh = "公开仓库包含插件描述、源代码与 Unreal 5.3 更新。"
+feature_en = "The public repo contains the plugin descriptor, source, and Unreal Engine 5.3 changes."
+
+[ink-wash-edge-controls]
+lead_zh = "把笔触明暗和描边拆成独立控制，逐项检查风格化线索。"
+lead_en = "I separated ink-stroke shading from outline controls so each visual cue could be inspected."
+feature_zh = "各向异性 Ramp 调笔触，分别采样场景深度和世界法线做描边。"
+feature_en = "An anisotropic ramp shapes the strokes. Separate depth and world-normal samples drive the outlines."
+
+[stylized-scene-pipeline]
+lead_zh = "把场景参考拆成可以在镜头里检查的形状、材质和灯光要求。"
+lead_en = "Compare the blockout with the shaded scene from one camera. Reflections or busy edges can pull attention off the subject."
+feature_zh = "先确认主体剪影在实际镜头尺度下能读清，再细化表面。"
+feature_en = "Check the silhouette at the intended camera scale before adding surface detail."
+
+[stylized-lighting-balance]
+lead_zh = "把主光和补光拆开调，先检查造型，再确定暗部是否读得清。"
+lead_en = "I tuned the key and fill separately to check form first, then the readability of the shadows."
+feature_zh = "主光给出轮廓与转折，补光控制暗部层次和色调。"
+feature_en = "The key defines the outline and form. The fill sets shadow readability and tone."
+
+[cad-revision-evidence]
+lead_zh = "把修订前后的局部证据配成一对，让另一个人复算同一要求。"
+lead_en = "I paired local evidence across revisions so another reviewer could rerun the same requirement."
+feature_zh = "记录检查部位、参照和阈值，并保留两个版本的判定。"
+feature_en = "Keep the region, reference, threshold, and outcome for both revisions."
+
+[vertex-animation-textures]
+lead_zh = "把模拟网格的运动烘焙进纹理，再由着色器重建每帧位置。"
+lead_en = "I looked at how a shader can recover each animated vertex position from a texture texel."
+feature_zh = "顶点与帧共同定位纹素。拓扑改变时，按三角槽处理，避免跨帧误插值。"
+feature_en = "Use vertex and frame indices to address texels. Handle changing topology without interpolating unrelated surfaces."

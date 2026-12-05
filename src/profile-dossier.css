@@ -1,0 +1,48 @@
+.profile-dossier {
+  --dossier-edge: #edf2f22b;
+  background: linear-gradient(110deg, #22262a 0%, #181b1f 58%, #141619 100%);
+  border-block: 1px solid var(--dossier-edge);
+  color: #e9ebea;
+  margin: 0;
+  padding-inline: clamp(0.65rem, 1.8vw, 1.5rem);
+}
+
+.profile-dossier > div {
+  align-items: baseline;
+  display: grid;
+  gap: 0.65rem 1.05rem;
+  grid-template-columns: minmax(3.25rem, 0.23fr) minmax(0, 1fr);
+  padding-block: clamp(0.55rem, 1.7vh, 1rem);
+}
+
+.profile-dossier > div + div { border-block-start: 1px solid var(--dossier-edge); }
+
+.profile-dossier dt {
+  color: #c4c9cc;
+  font: 550 0.73rem/1.4 ui-monospace, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.profile-dossier dd {
+  font-size: clamp(0.82rem, 1.03vw, 1rem);
+  line-height: 1.47;
+  margin: 0;
+  max-inline-size: 63ch;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+@media (max-width: 33rem), (max-height: 30rem) {
+  .profile-dossier > div { gap: 0.35rem 0.55rem; padding-block: 0.55rem; }
+  .profile-dossier dd { font-size: 0.8rem; line-height: 1.38; }
+}
+
+@media (max-height: 26rem) and (orientation: landscape) {
+  .profile-dossier > div { padding-block: 0.34rem; }
+  .profile-dossier dd { font-size: 0.76rem; }
+}
+
+@media (min-width: 32rem) and (max-height: 30rem) and (orientation: landscape) {
+  .wall-item[data-wall-kind="profile"] { --wall-card-width: min(84vw, 46rem); }
+  .wall-item[data-wall-kind="profile"] .wall-card { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); }
+}

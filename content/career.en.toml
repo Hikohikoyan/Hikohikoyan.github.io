@@ -1,0 +1,258 @@
+title = "Career journal"
+introduction = "I trained in spatial design and computer science, built tools for real-time 3D production, and now work on how to check changes in 3D models. I want to understand how reviewers notice those changes."
+print_label = "Printable CV"
+index_label = "Timeline entries"
+filter_label = "Filter the timeline"
+back_label = "Back to timeline"
+
+[filters]
+all = "All"
+work = "Experience"
+research = "Research"
+notes = "Technical notes"
+
+[[entries]]
+id = "hard-cad"
+kind = "research"
+date = "2026"
+period = "2026"
+title = "Hard-CAD · Checking generated CAD revisions"
+role = "First author · Published in Computers & Graphics"
+summary = "We tested whether local geometric checks catch failures that an overall similarity score can miss."
+body = '''
+On a CAD revision, the overall overlap can improve while material enters a cut that needs to stay open. We bound each requirement to its geometric operands, coordinate frame, units and threshold so the same check could be rerun after a revision.
+
+The study covered 30 modeling briefs and 41 eligible revision pairs. In one case, overlap rose slightly while 28.27 mm³ of material entered a required side cut. I contributed to the study design, data curation, formal analysis, validation and visualization. My co-author Jiayao Zhang is credited with the software.
+'''
+links = "[Published paper](https://doi.org/10.1016/j.cag.2026.104824) · [Case study and interactive example](/work/hard-cad/#geometry-demo)"
+
+[[entries]]
+id = "interface-study"
+kind = "research"
+date = "2026"
+period = "2026"
+title = "Visual judgment in 3D interfaces"
+role = "Research interest · Human–computer interaction"
+summary = "I’m interested in how people read shapes and notice changes in a 3D interface."
+body = "My virtual camera demo lets you vary focal length or camera position to see how the view changes."
+links = "[Try the virtual camera demo](/camera/#camera-study)"
+
+[[entries]]
+id = "medguard"
+kind = "work"
+date = "2026-05-18"
+period = "May 2026"
+title = "MedGuard · Bilingual Android voice interaction"
+role = "Hackathon team prototype · Submission co-author"
+summary = "My merged pull request added Chinese and English resources plus voice interaction."
+body = "The prototype uses separate Gemma 4 inference and Android speech recognition. Speech callbacks give the interface listening and processing states."
+links = "[See the case and my contribution](/work/medguard/) · [Merged pull request](https://github.com/jiayaozhang/MedGuard/pull/1)"
+
+[[entries]]
+id = "color-lut"
+kind = "notes"
+date = "2026-04-07"
+period = "Apr 2026"
+title = "TechArtTools · 3D LUT generator"
+role = "Python · Public script"
+summary = "Map colors from an aligned image pair onto a 32³ RGB grid."
+body = "The input and output colors come from a pair of pixels. Average the targets within each grid point, then pack the output into a 2D texture with x = 32r + b and y = g."
+links = "[Read the sampling and layout note](/notes/github-tools-paired-image-lut/) · [View the source](https://github.com/Hikohikoyan/TechArtTools/blob/4516dbf500fa559782b058b3a64375cae1b0cb12/LUT_Generator/LUT_Gen.py)"
+
+[[entries]]
+id = "hlsl-reader"
+kind = "notes"
+date = "2025-02-08"
+period = "Feb 2025"
+title = "Reading unfamiliar HLSL"
+role = "TechArtTools · Python shader tooling"
+summary = "I wrote a small reader that pulls out shader inputs and makes common HLSL operations easier to trace."
+body = '''
+When I debug a shader, I start by locating where its values come from. The reader extracts and deduplicates constant buffers, samplers and structures so I can scan the declarations before following the calculations.
+
+It also highlights texture reads and spells out expressions such as `rsqrt(x)` as `1 / sqrt(x)`. The resulting text is a reading aid. I still verify compiled output and numerical behavior in the shader environment.
+'''
+links = "[Technical note](/notes/reading-hlsl/) · [Python source](https://github.com/Hikohikoyan/TechArtTools/blob/e8837fdb44ee325bdaa65f65630557b6b2cfae70/ShaderReader/ReadHLSL.py)"
+
+[[entries]]
+id = "virtual-camera"
+kind = "notes"
+date = "2024-03-07"
+period = "Mar 2024"
+title = "Match the framing before comparing lenses"
+role = "Virtual camera experiment · Field of view and perspective"
+summary = "I matched the subject’s size in two virtual shots to show what changes when field of view and camera distance vary together."
+body = '''
+I held the subject framing and output ratio fixed, then changed camera distance as I changed field of view. Moving closer with the wider setting changed the proportions between near edges and background objects, even at the same subject size on screen.
+
+I record the field-of-view axis, camera pose, aspect ratio and reference frame together. That gives another person enough information to repeat the comparison and change one setting at a time.
+
+#### From my virtual cinematography notes, translated
+
+> First set the camera and subject to the same Z coordinate. Scale the subject into the camera’s field of view, then adjust the camera’s FOV and the distance between the two.
+'''
+links = "[Technical note](/notes/virtual-camera-framing/) · [Try the browser comparison](/camera/#camera-study)"
+
+[[entries]]
+id = "thumbnail-helper"
+kind = "notes"
+date = "2024-01"
+period = "Jan 2024"
+title = "ThumbnailHelper for Unreal Engine"
+role = "Original utility · Public Unreal Engine repository"
+summary = "I started an Unreal Engine utility for generating asset thumbnails from within a project."
+body = '''
+I built ThumbnailHelper to generate preview images for assets. I packaged it as an Unreal Engine plugin so the workflow could live with the project and its assets.
+
+#### Original repository README
+
+> A tool for fast -generating assets' thumbnails ：unreal engine project only
+'''
+links = "[Plugin and commit history](https://github.com/Hikohikoyan/ThumbnailHelper)"
+
+[[entries]]
+id = "nanite-tree"
+kind = "work"
+date = "2023"
+period = "2023 · UE Fest"
+title = "Nanite Tree Pipeline"
+role = "Co-developer and workflow author · Houdini and Unreal Engine"
+summary = "Jiayao Zhang and I built a pipeline that converts foliage cards into leaf meshes for Unreal Engine’s Nanite renderer."
+body = '''
+The Houdini workflow reconstructs leaf geometry from input cards and masks. Back in Unreal, we could compare the silhouette, material and animation to check how the new geometry behaved at tree scale.
+
+I wrote the Houdini and Unreal workflow guide and later contributed C++ mesh-simplification changes. The work was shared at UE Fest in 2023. The public project credits list my affiliation as Tencent Games.
+
+#### From my original project notes
+
+> Automate the iteration of assets, letting mechanical labor handle repetitive manual operations
+>
+> - Complaints from art colleagues: we often have to remake the entire model!
+> - Vegetation is often a large part of the asset quantity in scenes
+> - Iterating on vegetation assets is strongly related to the final rendering effect
+> - For example, you will find the same material placed on different tree shapes in the scene, with drastically different rendering effects (due to subtle differences in model normals, vertex placement, UV layout, etc.)
+'''
+links = "[Project and credits](https://nanitetree.github.io/) · [C++ contribution](https://github.com/jiayaozhang/NaniteTree/commit/a97e96a888554104c4c4a8b7e7d9b1ea66adb219) · [Technical note](/notes/nanite-foliage-assets/)"
+
+[[entries]]
+id = "bytedance"
+kind = "work"
+date = "2022-06"
+period = "Joined Jun 2022"
+title = "ByteDance · UE5 environment production"
+role = "Environment Technical Artist"
+summary = "I supported environment materials and built batch tooling to help artists prepare stylized meshes and materials for Unreal Engine 5."
+body = '''
+I joined the UE5 project team in June 2022.
+
+#### From my original résumé, translated
+
+> Provided environment material support and defined asset production requirements. Built batch tools for configuring stylized assets, modified the base engine, customized the stylized foliage rendering pipeline and wrote lighting workflow standards and guides.
+'''
+
+[[entries]]
+id = "ink-rendering"
+kind = "notes"
+date = "2022-06-30"
+period = "Jun 2022"
+title = "Separate controls for ink strokes and outlines"
+role = "Unreal Engine 5 rendering study"
+summary = "I used a directional ramp for ink-like strokes and combined depth and normal signals to control outlines."
+body = '''
+#### From my ink-wash rendering notes, translated
+
+> I referred back to the painting process of He Jiaying, a Chinese ink painter I studied while learning line drawing. His linework does most of the work of showing light and shade. The strokes follow the form, their density suggests where it turns, and a wash of dark ink adds the hair’s underlying color.
+>
+> My approach was to use an anisotropic ramp for the strokes, then layer ambient occlusion over the base color.
+
+#### Post-process outlines, translated
+
+> I built a simple post-process outline that expands outwards.
+>
+> 1. Sample `SceneDepth` above, below, left and right of the original coordinates and subtract the original sample to locate depth edges.
+>
+> 2. Take a channel from `WorldNormal`, convert it to grayscale and offset the sample to locate normal edges.
+>
+> A stronger `pow` coefficient on depth edges gives a sketch-like, more expressive outline.
+>
+> In the right-hand image, similar coefficients for the two signals and a larger range of offsets give more detail and a finer, more meticulous line drawing.
+'''
+links = "[Rendering notes](/notes/ink-wash-edge-controls/) · [Related lighting study](/notes/stylized-lighting-balance/)"
+
+[[entries]]
+id = "scut"
+kind = "work"
+date = "2022"
+period = "Class of 2022"
+title = "South China University of Technology"
+role = "Undergraduate degree · Environmental Design major, Computer Science and Technology minor"
+summary = "I studied spatial design alongside computer science, then brought both into real-time environment production."
+body = '''
+#### From my original résumé, translated
+
+> South China University of Technology, undergraduate class of 2022  
+> Major in Environmental Design, spatial design track  
+> Minor in Computer Science and Technology  
+> English, CET-6
+'''
+links = "[University undergraduate catalog](https://www2.scut.edu.cn/_upload/article/files/f1/02/53c9b0d94382ab6a4a4c612c445e/9780dd04-d9e8-48d0-86eb-1986f2440f3e.pdf#page=32)"
+
+[[entries]]
+id = "netease"
+kind = "work"
+date = "2021-07"
+period = "Jul–Sep 2021"
+title = "NetEase Games · Procedural building generation"
+role = "Environment Technical Art Intern · UE4 project team"
+summary = "I built a procedural building generator that worked in the Unreal Editor and at runtime."
+body = '''
+#### From my original résumé, translated
+
+> Built a procedural tool for automating building generation in UE4, both at runtime and in the editor.
+'''
+
+[[entries]]
+id = "light-of-life"
+kind = "work"
+date = "2020"
+period = "2020"
+title = "Light of Life · Office space during the pandemic"
+role = "Co-designer · National collegiate design competition"
+summary = "A South China University of Technology entry by Jiang Yushu, Hikoyan Huang and Peng Qixuan."
+body = '''
+First prize in the student COVID-19 design category of the 7th China College Design Works Competition.
+
+#### From my original résumé, translated
+
+> The work was included in the *Chinese College Design Works Yearbook, 2020*, ISBN 978-7-5208-1306-8.
+'''
+links = "[Published award results](https://www.shejijingsai.com/2020/10/589961.html)"
+
+[[entries]]
+id = "leiting"
+kind = "work"
+date = "2020-07"
+period = "Jul–Aug 2020"
+title = "G-bits / Leiting Games · Concept art"
+role = "Concept Art Intern"
+summary = "I contributed updates to character illustrations and environment concepts for 《古代战争》."
+body = '''
+#### From my original résumé, translated
+
+> Updated character illustrations and environment concept art for 《古代战争》.
+'''
+
+[[entries]]
+id = "ethermeng"
+kind = "work"
+date = "2019-06"
+period = "Jun 2019–Jun 2021"
+title = "Aisemeng Academy · Educational game"
+role = "Art design lead · Tencent and South China University of Technology collaboration"
+summary = "I led game art design for a university–industry project that turned school subjects into characters for a competitive quiz game."
+body = '''
+#### From my original résumé, translated
+
+> Led game art design for Aisemeng Academy (《艾瑟萌学院》), a competitive quiz game developed as a university–industry collaboration.
+'''
+links = "[Public project demo](https://www.bilibili.com/video/BV1Pa4y1J71w/)"

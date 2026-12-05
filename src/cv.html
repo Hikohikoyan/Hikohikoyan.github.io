@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hikoyan Huang's CV, with work in real-time rendering, Houdini and Unreal tooling, and published CAD revision research.">
+  <meta name="color-scheme" content="dark light">
+  <title>CV · Hikoyan Huang</title>
+  <link rel="icon" href="./assets/favicon.png" type="image/png">
+  <link rel="icon" href="./assets/hiko-logo.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="zh-CN" href="./zh/cv.html">
+  <link rel="stylesheet" href="./cv.css">
+  <link rel="stylesheet" href="./ink-pointer.css">
+  <script defer src="./ink-pointer.js"></script>
+  <link rel="stylesheet" href="./reading-axis.css">
+  <script defer src="./reading-axis.js"></script>
+</head>
+<body data-reading-axis>
+  <nav class="cv-toolbar" aria-label="Page controls">
+    <div>
+      <a href="./index.html">← Portfolio</a>
+      <a href="./index.html#timeline">Timeline</a>
+    </div>
+    <div>
+      <button id="print-cv" type="button" hidden>Print / Save PDF</button>
+      <a href="./zh/cv.html" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+    </div>
+  </nav>
+  <div class="cv-axis-run">
+  <main class="cv-sheet">
+    <header class="cv-header">
+      <div>
+        <h1>Hikoyan Huang</h1>
+        <p class="cv-focus">Real-time rendering, 3D tools and geometric verification</p>
+        <p>I build tools for creating and checking 3D assets, from foliage meshes to generated CAD revisions.</p>
+      </div>
+      <address aria-label="Public contact and profiles">
+        <a href="mailto:heyhikoyan@gmail.com">heyhikoyan@gmail.com</a>
+        <a href="https://github.com/Hikohikoyan">GitHub / Hikohikoyan</a>
+        <a href="https://orcid.org/0009-0005-3616-6357">ORCID 0009-0005-3616-6357</a>
+      </address>
+    </header>
+
+    <section id="publication" aria-labelledby="publication-title">
+      <h2 id="publication-title">Publication</h2>
+      <article class="cv-entry">
+        <time datetime="2026">2026</time>
+        <div>
+          <h3><a href="https://doi.org/10.1016/j.cag.2026.104824">Hard-CAD: Contract-based diagnostics for generated CAD geometry</a></h3>
+          <p>Hikoyan Huang and Jiayao Zhang. <cite>Computers &amp; Graphics</cite>, vol. 141, article 104824.</p>
+          <p><strong>First author.</strong> Methodology, data curation, analysis, validation and visualization. In 41 revision pairs from 30 modeling briefs, one cut gained 28.27 mm³ of material as overall overlap improved.</p>
+          <p class="cv-links"><a href="./work/hard-cad/index.html">Research case study ↗</a><a href="https://github.com/Hard-CAD/hard-cad">Code and replay ↗</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <article class="cv-entry">
+        <span class="cv-period">Joined <time datetime="2022-06">Jun 2022</time></span>
+        <div>
+          <h3>ByteDance · Scene technical artist, UE5 project team</h3>
+          <p>Supported scene materials and foliage rendering. Worked on asset production standards, batch processing for stylized assets and lighting workflow guidelines.</p>
+        </div>
+      </article>
+      <article class="cv-entry">
+        <span class="cv-period"><time datetime="2021-07">Jul</time>–<time datetime="2021-09">Sep 2021</time></span>
+        <div>
+          <h3>NetEase Games · Scene technical art intern</h3>
+          <p>Built an automated building generator for both the Unreal Engine 4 editor and runtime.</p>
+        </div>
+      </article>
+      <article class="cv-entry">
+        <span class="cv-period"><time datetime="2020-07">Jul</time>–<time datetime="2020-08">Aug 2020</time></span>
+        <div>
+          <h3>G-bits / Leiting Games · Concept art intern</h3>
+          <p>Contributed character illustrations and environment concept art updates to <cite>Ancient War</cite> (古代战争).</p>
+        </div>
+      </article>
+      <article class="cv-entry">
+        <span class="cv-period"><time datetime="2019-06">Jun 2019</time>–<time datetime="2021-06">Jun 2021</time></span>
+        <div>
+          <h3><a href="https://www.bilibili.com/video/BV1Pa4y1J71w/" lang="zh-CN">艾瑟萌学院</a> · Game art design lead</h3>
+          <p>Led game art for a project between Tencent and South China University of Technology.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="projects" aria-labelledby="work-title">
+      <h2 id="work-title">Selected projects</h2>
+      <article class="cv-entry">
+        <time datetime="2025">2025</time>
+        <div>
+          <h3><a href="https://github.com/Hikohikoyan/TechArtTools/commit/e8837fdb44ee325bdaa65f65630557b6b2cfae70">HLSL reader</a></h3>
+          <p>Wrote a Python tool that extracts HLSL buffers, samplers and structs, and makes selected shader expressions easier to read.</p>
+        </div>
+      </article>
+      <article class="cv-entry">
+        <time datetime="2024">2024</time>
+        <div>
+          <h3><a href="./notes/virtual-camera-framing/index.html">Virtual camera comparison</a> and <a href="https://github.com/Hikohikoyan/ThumbnailHelper">ThumbnailHelper</a></h3>
+          <p>Matched subject framing across different fields of view to compare perspective cues. Published an Unreal Engine utility for generating asset thumbnails.</p>
+        </div>
+      </article>
+      <article class="cv-entry">
+        <span class="cv-period"><time datetime="2023">2023</time>–<time datetime="2024">24</time></span>
+        <div>
+          <h3><a href="https://nanitetree.github.io/">Nanite Tree Pipeline</a></h3>
+          <p>Co-built a Houdini-to-Unreal workflow with Jiayao Zhang to turn foliage cards into Nanite leaf meshes. Wrote the guide for the project shared at UE Fest 2023 and <a href="https://github.com/jiayaozhang/NaniteTree/commit/a97e96a888554104c4c4a8b7e7d9b1ea66adb219">contributed C++ simplification changes</a> in 2024. The public project credits list my affiliation as Tencent Games.</p>
+        </div>
+      </article>
+      <article class="cv-entry">
+        <time datetime="2022">2022</time>
+        <div>
+          <h3><a href="./notes/ink-wash-edge-controls/index.html">Ink-wash character rendering</a></h3>
+          <p>Tested tonal ramps and depth- and normal-based outlines in Unreal Engine 5.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education and award</h2>
+      <article class="cv-entry">
+        <time datetime="2022">2022</time>
+        <div>
+          <h3>South China University of Technology</h3>
+          <p>Undergraduate degree in Environmental Design (Spatial Design). Minor in Computer Science and Technology.</p>
+          <p><a href="https://www.shejijingsai.com/2020/10/589961.html">Light of Life</a> (2020, team project). First prize in the student COVID-19 category of the 7th China College Design Works Competition.</p>
+        </div>
+      </article>
+    </section>
+
+    <div class="cv-practice">
+      <section id="questions" class="cv-methods" aria-labelledby="current-title">
+        <h2 id="current-title">Current research question</h2>
+        <p>I’m interested in how people read 3D interfaces and review geometry.</p>
+      </section>
+      <section class="cv-methods" aria-labelledby="methods-title">
+        <h2 id="methods-title">Methods and tools</h2>
+        <p>HLSL and real-time shading, Houdini HDA and Unreal Engine pipelines, C++ mesh processing, Python tools and CAD requirement checks.</p>
+      </section>
+    </div>
+  </main>
+  </div>
+  <script>
+    const printButton = document.getElementById('print-cv');
+    printButton.hidden = false;
+    printButton.addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>

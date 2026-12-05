@@ -1,0 +1,91 @@
+.article-document {
+  background: #101010;
+  color: var(--paper);
+}
+
+.article-document .case-main {
+  padding: calc(var(--bar-height) + clamp(1.5rem, 5vw, 4rem)) var(--edge) clamp(2.5rem, 7vw, 5.75rem);
+}
+
+.article-reading {
+  max-inline-size: 44rem;
+  margin-inline: auto;
+}
+
+.article-heading {
+  margin-block-end: clamp(1.5rem, 4vw, 2.5rem);
+  overflow-wrap: anywhere;
+}
+
+.article-heading h1 {
+  margin: .42rem 0 .7rem;
+  font-size: clamp(1.65rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.04em;
+  text-wrap: pretty;
+}
+
+:lang(zh) .article-heading h1 { letter-spacing: -.02em; }
+
+.article-deck {
+  color: var(--quiet);
+  margin: 0;
+  font-size: clamp(1.02rem, 1.5vw, 1.17rem);
+  line-height: 1.6;
+}
+
+.article-reading .case-cover {
+  inline-size: 100%;
+  margin: 0 0 1.9rem;
+  padding: 0;
+  border: 0;
+}
+
+.article-reading .case-cover img { max-block-size: none; }
+
+.article-body {
+  max-inline-size: none;
+  color: #d0d0ce;
+  font-size: clamp(1rem, 1.35vw, 1.1125rem);
+  line-height: 1.72;
+}
+
+.article-body > section + section,
+.article-body > p + section,
+.article-body > ul + section,
+.article-body .article-illustrations {
+  margin-block-start: clamp(1.55rem, 4vw, 2.45rem);
+}
+
+.article-body .article-illustrations { margin-block-end: clamp(1.65rem, 4vw, 2.6rem); }
+.article-body .article-illustrations h2 { margin-block-end: .75rem; }
+.article-body .article-gallery { margin-block: 0; }
+.article-body h2 { line-height: 1.25; }
+.article-body p { margin-block-end: 1rem; }
+
+.article-body img:not(.article-gallery-frame > img) {
+  max-block-size: none;
+  margin-block-start: 1.15rem;
+}
+
+.article-reading [id]:not(#guestbook) { scroll-margin-block-start: .8rem; }
+
+.article-end {
+  margin-block-start: clamp(2.25rem, 6vw, 4.5rem);
+  padding-block-start: clamp(1.25rem, 3.5vw, 2.5rem);
+  border-block-start: 1px solid var(--line);
+}
+
+.article-discussion { position: relative; }
+.article-end .issue-comments { inline-size: 100%; }
+.article-end .issue-comments > h2 { font-size: clamp(1.25rem, 2.3vw, 1.75rem); }
+
+.article-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .48rem;
+  min-block-size: 2.75rem;
+  margin-block-start: 1.15rem;
+  font-size: .92rem;
+}

@@ -1,0 +1,3 @@
+# Public canonical base. For a project site, include the repository segment.
+# HIKO_SITE_URL overrides this value for a build without changing local links.
+base_url = "https://hikohikoyan.github.io/"

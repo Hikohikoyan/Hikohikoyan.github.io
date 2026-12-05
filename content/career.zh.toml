@@ -1,0 +1,258 @@
+title = "动态简历"
+introduction = "我在华工学空间设计，也学计算机。后来在引擎里做建筑生成、材质和植被。现在我在研究，三维结果出了问题，要怎么找到具体位置，又要怎么让别人复核。"
+print_label = "打印版简历"
+index_label = "按时间浏览经历"
+filter_label = "按内容筛选"
+back_label = "回到经历列表"
+
+[filters]
+all = "全部"
+work = "工作与教育"
+research = "研究"
+notes = "技术笔记"
+
+[[entries]]
+id = "hard-cad"
+kind = "research"
+date = "2026"
+period = "2026"
+title = "Hard-CAD"
+role = "第一作者 · 已发表"
+summary = "一轮修订可以更像参考模型，同时把原本要留空的局部堵住。整件模型的分数区分不了这两件事。"
+body = """
+我和 Jiayao Zhang 把建模任务里的局部要求写成可逐项执行的几何检查。在这项研究中，我负责研究方法、数据整理、分析、验证和可视化。基准覆盖 30 项建模任务、41 对符合条件的修订。
+
+CAD15 的整体重叠度从 0.229885 升到 0.230011，侧切区域却多了 28.27 mm³ 的材料。检查报告能指出新增材料的位置，复核的人可以回到修订件看具体哪里出了问题。
+"""
+links = "[浏览器演示](/work/hard-cad/#geometry-demo) · [论文 DOI](https://doi.org/10.1016/j.cag.2026.104824) · [代码与复现](https://github.com/Hard-CAD/hard-cad)"
+
+[[entries]]
+id = "interface-study"
+kind = "research"
+date = "2026"
+period = "2026"
+title = "三维界面与视觉判断"
+role = "研究兴趣 · 人机交互"
+summary = "我对人在三维界面里如何读懂结构、判断变化感兴趣。"
+body = "我做过虚拟相机对照，可以切换焦距与机位，直接看取景变化。"
+links = "[试虚拟相机对照](/camera/#camera-study)"
+
+[[entries]]
+id = "medguard"
+kind = "work"
+date = "2026-05-18"
+period = "2026.05"
+title = "MedGuard · 双语安卓语音交互"
+role = "黑客松团队原型 · 投稿联署作者"
+summary = "我的合并请求加入中英文资源和语音交互。"
+body = "原型将 Gemma 4 推理与 Android 语音识别分开。语音识别回调驱动界面的聆听与处理中状态。"
+links = "[看项目和个人改动](/work/medguard/) · [查看合并请求](https://github.com/jiayaozhang/MedGuard/pull/1)"
+
+[[entries]]
+id = "color-lut"
+kind = "notes"
+date = "2026-04-07"
+period = "2026.04"
+title = "TechArtTools · 3D LUT 生成器"
+role = "Python · 公开脚本"
+summary = "把两张对齐图像的颜色映射写入 32³ 的 RGB 网格。"
+body = "成对像素提供来源色和目标色。同一格的目标色先求平均，输出再按 x = 32r + b、y = g 装进二维纹理。"
+links = "[读采样与存储布局](/notes/github-tools-paired-image-lut/) · [查看源码](https://github.com/Hikohikoyan/TechArtTools/blob/4516dbf500fa559782b058b3a64375cae1b0cb12/LUT_Generator/LUT_Gen.py)"
+
+[[entries]]
+id = "hlsl-reader"
+kind = "notes"
+date = "2025-02-08"
+period = "2025.02"
+title = "HLSL 读取器"
+role = "Python · 公开提交"
+summary = "排查着色器时，先把输入声明找出来，再追一条具体指令。"
+body = """
+我写了一个 Python 脚本，从 HLSL 文本提取常量缓冲区、采样器和结构体声明。计算部分会把 rcp(x) 展开成 1 / x，也会在疑似纹理读取的语句旁加注释。
+
+声明和运算分开后，可以先确认参数来自哪里，再对照生成的表达式找问题。脚本针对文本检查，数值和编译结果仍在着色器环境里验证。
+"""
+links = "[阅读技术笔记](/notes/reading-hlsl/) · [查看提交](https://github.com/Hikohikoyan/TechArtTools/commit/e8837fdb44ee325bdaa65f65630557b6b2cfae70)"
+
+[[entries]]
+id = "virtual-camera"
+kind = "notes"
+date = "2024-03-07"
+period = "2024.03"
+title = "虚拟相机对照"
+role = "实时三维 · 视觉线索"
+summary = "同一个主体在画面里一样大，背景却可以差很多。焦距和相机位置需要分开看。"
+body = """
+原笔记记录了一组对照。第一种保持机位，只换焦距。第二种在换焦距时也移动相机，让主体重新占回画面里原来的大小。
+
+浏览器里的对照可以直接切换条件。看主体的大小、背景在画面里的范围、前后物体的相对比例，就能区分取景变化和视点变化。
+
+#### 《仿真摄影学》原文
+
+> 先设置相机和被拍摄物体的Z轴值相同，物体缩放到相机可视区域内，然后调整相机FOV及二者间距
+"""
+links = "[试在浏览器里换机位](/camera/#camera-study) · [读原笔记整理](/notes/virtual-camera-framing/)"
+
+[[entries]]
+id = "thumbnail-helper"
+kind = "notes"
+date = "2024-01"
+period = "2024.01"
+title = "ThumbnailHelper"
+role = "Unreal Engine · 公开工具"
+summary = "在 Unreal Editor 里生成资产缩略图，让资产列表中的预览更容易比较。"
+body = """
+这个公开插件围绕资产缩略图工作。它把生成动作放在编辑器里，做完资产可以回到内容浏览器继续检查和整理。
+
+#### 仓库 README 原文
+
+> A tool for fast -generating assets' thumbnails ：unreal engine project only
+"""
+links = "[查看插件源码与说明](https://github.com/Hikohikoyan/ThumbnailHelper)"
+
+[[entries]]
+id = "nanite-tree"
+kind = "work"
+date = "2023"
+period = "2023–24"
+title = "Nanite Tree Pipeline"
+role = "Houdini / Unreal · 联合制作"
+summary = "沿叶片遮罩重建几何，把植被插片变成可以在 Unreal 中使用的 Nanite 叶片网格。"
+body = """
+我和 Jiayao Zhang 合作做 Houdini 到 Unreal 的植被流程。2023 年公开分享时，我编写了使用指南。2024 年我为 Houdini 19.0.383 更新了 C++ 网格简化代码。
+
+原始截图里，同一片叶子从 794 个面简化到 197 个面。这一对图让人可以直接检查简化后的边界。项目公开署名中，我的单位是腾讯游戏。
+
+#### 项目笔记原文「为什么要用这个流程?」
+
+> 将资产的迭代变得自动化，让重复性的人工操作由机械代劳
+>
+> - 来自美术同学的怨念：我们经常要重新制作整个模型！
+> - 植被通常是场景中资产量较大的部分
+> - 植被资产的修改迭代与最终的渲染效果强关联
+> - 例如你会在场景中发现同样的材质放在不同造型的树上，表现出来的渲染效果截然不同（这是因为模型的法线 顶点摆放 UV布局等微妙的差异）
+"""
+links = "[切换网格对照](/rendering/#rendering) · [2023 项目与署名](https://nanitetree.github.io/) · [C++ 提交](https://github.com/jiayaozhang/NaniteTree/commit/a97e96a888554104c4c4a8b7e7d9b1ea66adb219)"
+
+[[entries]]
+id = "bytedance"
+kind = "work"
+date = "2022-06"
+period = "2022.06 入组"
+title = "字节跳动 · 场景技术美术"
+role = "UE5"
+summary = "支持场景材质和植被渲染，把反复用到的设置整理成团队可以复用的流程。"
+body = """
+2022 年 6 月加入 UE5 项目组。
+
+#### 简历原文
+
+> 负责场景相关材质支持，明确资产制作规范；制作风格化资产配置批处理工具，改造原生引擎，定制风格化植被渲染管线，编写灯光流程规范及灯光工作指南等
+"""
+
+[[entries]]
+id = "ink-rendering"
+kind = "notes"
+date = "2022-06-30"
+period = "2022.06"
+title = "水墨笔触和轮廓"
+role = "UE5 · 着色笔记"
+summary = "把笔触方向、明暗和描边拆开控制，避免一个参数同时改变几种视觉线索。"
+body = """
+#### 《水墨渲染风格示例》原文 · 头发
+
+> 参考了之前学线性素描时一位国画画家何家英的绘画过程，可以看到 光影主要是通过线稿表现的，线条的走向与结构走向一致，线条的疏密暗示结构的转折，最后通过浓墨晕染 叠上头发的固有色。
+>
+> 思路是用各向异性做笔触的ramp，然后将AO叠加在固有色上
+
+#### 原文 · 后处理描边
+
+> 做了一个简单的后处理描边 主要是外扩描边
+>
+> 1：根据SceneDepth获取深度后 向上下左右偏移并与原坐标相减得到边缘像素的坐标
+>
+> 2：根据WorldNormal 截取通道并转为灰度 偏移后可以得到法线边缘的像素坐标
+>
+> 根据深度图获得的边缘 pow系数强于 根据法线获得的边缘时  会比较像速写 或比较写意的边缘
+>
+> 如右图 根据法线获得的边缘和深度获得的边缘 pow系数相近 且 偏移值区间更大时 能得到细节更多 更偏工笔的线稿
+"""
+links = "[读水墨渲染笔记](/notes/ink-wash-edge-controls/)"
+
+[[entries]]
+id = "scut"
+kind = "work"
+date = "2022"
+period = "2022 届"
+title = "华南理工大学 · 本科"
+role = "环境设计 / 计算机科学与技术"
+summary = "主修环境设计（空间设计方向），辅修计算机科学与技术。"
+body = """
+#### 简历原文 · 教育经历
+
+> 华南理工大学 本科 22届  
+> 主修 环境设计空间设计方向  
+> 辅修 计算机科学与技术  
+> 语言 英语（CET-6）
+"""
+
+[[entries]]
+id = "netease"
+kind = "work"
+date = "2021-07"
+period = "2021.07–09"
+title = "网易互娱 · 技术美术实习"
+role = "项目场景组 · UE4"
+summary = "开发自动化建筑生成工具，在编辑器和运行时都能生成建筑。"
+body = """
+#### 简历原文
+
+> 制作在UE4中运行时&编辑器实现 自动化生成建筑的程序化生成工具
+"""
+
+[[entries]]
+id = "light-of-life"
+kind = "work"
+date = "2020"
+period = "2020"
+title = "Light of Life · 疫情之下对办公空间的思考"
+role = "协作空间设计 · 学生组一等奖"
+summary = "蒋煜枢、黄泓彦、彭其璇共同完成的华南理工大学参赛作品。"
+body = """
+作品获第七届中国高等院校设计作品大赛「抗击新冠疫情」类学生组一等奖。
+
+#### 简历原文 · 项目经历
+
+> 作品被收录至《中国高等院校设计作品精选年鉴(2020 卷)》具有国际标准  
+> 书号 ISBN-978-7-5208-1306-8，
+"""
+links = "[查看获奖名单](https://www.shejijingsai.com/2020/10/589961.html)"
+
+[[entries]]
+id = "leiting"
+kind = "work"
+date = "2020-07"
+period = "2020.07–08"
+title = "吉比特 / 雷霆游戏 · 原画"
+role = "原画实习"
+summary = "参与《古代战争》的角色立绘和场景原画更新。"
+body = """
+#### 简历原文
+
+> 《古代战争》项目角色立绘、场景原画设计美术更新
+"""
+
+[[entries]]
+id = "ethermeng"
+kind = "work"
+date = "2019-06"
+period = "2019.06–2021.06"
+title = "艾瑟萌学院"
+role = "校企项目 · 美术设计负责人"
+summary = "在华南理工大学和腾讯的校企项目里负责游戏美术。"
+body = """
+#### 简历原文
+
+> 负责校企合作项目答题类竞技游戏《艾瑟萌学院》游戏美术设计
+"""
+links = "[查看公开项目演示](https://www.bilibili.com/video/BV1Pa4y1J71w/)"

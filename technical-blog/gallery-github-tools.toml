@@ -1,0 +1,94 @@
+# Bilingual, source-derived diagrams for the public GitHub tooling notes.
+
+[[github-tools-thumbnail-atlas]]
+en = "Pair each TGA group with two outputs"
+zh = "TGA 分组后留下两份输出"
+nodes_en = ["Read one TGA group","PNG · thumbnail grid","JSON · slot to basename"]
+nodes_zh = ["按组取输入图","PNG · 缩略图阵列","JSON · 格子到文件名"]
+
+[[github-tools-thumbnail-atlas]]
+en = "Dimensions for a group of three"
+zh = "三张图的实际输出尺寸"
+nodes_en = ["Grid 4 × 4","Tile 64 × 64","Grid region 256 × 256","Canvas 1024 × 1024"]
+nodes_zh = ["网格 4 × 4","单格 64 × 64","网格区域 256 × 256","画布 1024 × 1024"]
+layout = "compare"
+
+[[github-tools-thumbnail-atlas]]
+en = "Resolve the source from the JSON key"
+zh = "用索引键找回源图"
+nodes_en = ["Key 0,1","First row, second slot","Value is the source basename","Empty slot stores null"]
+nodes_zh = ["键 0,1","第一行第二格","值是原图文件名","空格的值是 null"]
+
+[[github-tools-thumbnail-alpha]]
+en = "PNG thumbnail processing order"
+zh = "PNG 到透明缩略图的处理顺序"
+nodes_en = ["Convert to RGBA","Fit a square by input height","Scan 3 × 3 neighborhoods","Resample and write PNG"]
+nodes_zh = ["转为 RGBA","按输入高度生成正方形","扫 3 × 3 邻域","重采样并写 PNG"]
+
+[[github-tools-thumbnail-alpha]]
+en = "Two ways a pixel becomes transparent"
+zh = "透明判断的两个入口"
+nodes_en = ["RGB key (0, 1, 0)","All RGB channels zero nearby","Write transparent black"]
+nodes_zh = ["命中键色 (0, 1, 0)","邻域各 RGB 通道均为零","写入透明黑"]
+layout = "compare"
+
+[[github-tools-thumbnail-alpha]]
+en = "Check a non-square input"
+zh = "检查非方形输入"
+nodes_en = ["Pillow expects width, height","Script passes original height, width","Check dimensions and alpha"]
+nodes_zh = ["Pillow 参数顺序 · 宽、高","脚本实际传入 · 原高、原宽","核对输出尺寸和 Alpha"]
+
+[[github-tools-rgb-palette]]
+en = "Choose the RGB conversion for each input"
+zh = "在相同底色规则下合成 RGB"
+nodes_en = ["RGBA · composite on white","Other non-RGB · Pillow conversion","Collect tuples in one set"]
+nodes_zh = ["RGBA · 合到白底","其他非 RGB · Pillow 转换","采集三元组到同一集合"]
+layout = "compare"
+
+[[github-tools-rgb-palette]]
+en = "Deduplicate and sort exact values"
+zh = "按数值去重与定序"
+nodes_en = ["One entry per RGB tuple","Descending R, then G, then B","Draw swatches row by row"]
+nodes_zh = ["同一 RGB 合并一项","依次按 R、G、B 降序","逐行绘制色块"]
+
+[[github-tools-rgb-palette]]
+en = "Use the report to identify collected white"
+zh = "用文本确认白色来自哪里"
+nodes_en = ["RGB entry · collected pixel","No entry · trailing row padding","Swatch and report orders agree"]
+nodes_zh = ["有 RGB 条目 · 来源像素","无 RGB 条目 · 行尾留白","索引按图文同一顺序"]
+layout = "compare"
+
+[[github-tools-paired-image-lut]]
+path = "/assets/gallery/recent-lut-coverage.webp"
+en = "LUT coverage with synthetic grayscale and full RGB grid inputs · 32 versus 32,768 observed points"
+zh = "合成灰阶与均匀 RGB 格点对照 · 采样覆盖 32 格与 32,768 格"
+
+[[github-tools-paired-image-lut]]
+en = "Flatten the 32³ LUT to 1024 × 32"
+zh = "32³ 立方体展开成 1024 × 32"
+nodes_en = ["R · horizontal block","B · column in the block","G · row","x = 32r + b, y = g"]
+nodes_zh = ["R · 选择横向分块","B · 选择分块内列","G · 选择行","x = 32r + b，y = g"]
+layout = "compare"
+
+[[github-tools-paired-image-lut]]
+en = "The interpolator queries the same missing knot"
+zh = "插值器查询空格子的原位置"
+nodes_en = ["Initialize the grid to 0","No training sample reaches this bin","Querying that knot returns 0"]
+nodes_zh = ["初始化为 0","该格没有输入样本","查询原格点仍返回 0"]
+
+[[github-tools-material-graph-emitter]]
+path = "/assets/gallery/recent-shader-emitter.webp"
+en = "Illustrative texture parameter emitted as a ShaderLab property and an include declaration"
+zh = "纹理参数的两份输出示意 · ShaderLab 属性与 include 声明"
+
+[[github-tools-material-graph-emitter]]
+en = "The filter separates graph fields and HLSL text"
+zh = "节点字段与 HLSL 文本分段写入"
+nodes_en = ["Copied Unreal node fields","Separator","Filtered HLSL lines"]
+nodes_zh = ["复制的 Unreal 节点字段","分隔符","筛选后的 HLSL 语句"]
+
+[[github-tools-material-graph-emitter]]
+en = "Review from text output to rendered behavior"
+zh = "从文本转换检查到画面"
+nodes_en = ["Compare property with declaration","Check engine binding","Compare renders at fixed settings"]
+nodes_zh = ["核对属性与声明","核对引擎绑定","固定条件对照渲染"]

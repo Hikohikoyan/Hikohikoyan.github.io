@@ -1,0 +1,116 @@
+.case-discussion .issue-comments {
+  position: relative;
+  inline-size: min(100%, 40rem);
+  max-inline-size: none;
+}
+
+.issue-anchor {
+  position: absolute;
+  inset-block-start: 0;
+}
+
+.issue-comments > h1,
+.issue-comments > h2 {
+  margin-block: 0 .75rem;
+  font-size: clamp(1.65rem, 4vw, 2.7rem);
+}
+
+.issue-comments .issue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+  margin-block-start: 1.25rem;
+}
+
+.issue-actions .case-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-block-size: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: .28rem;
+  text-decoration: none;
+}
+
+.issue-actions .issue-create {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  backdrop-filter: blur(11px) brightness(1.19) saturate(1.08);
+  background:
+    linear-gradient(180deg, #edf2f32d, #ccd9db07 44%, #14191e28 72%, #bdcccf20),
+    linear-gradient(114deg, #dce8ea24, transparent 47%, #beced019 83%, #edf2f327),
+    #343e4894;
+  border-color: #bcc9cf69;
+  border-block-start-color: #ecf3f5bf;
+  border-block-end-color: #a8b8c187;
+  box-shadow: inset 0 1px #fff5, inset 1px 0 #e0edf129, inset 0 -1px #1a222b78, 0 .28rem .72rem #0204067a;
+  color: #f7f9fa;
+  transition: border-color 200ms ease, box-shadow 240ms ease, background-color 200ms ease;
+}
+
+.issue-actions .issue-create::before {
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  border-radius: inherit;
+  background:
+    linear-gradient(102deg, transparent 26%, #f2f9fa28 44%, #f2f9fa3d 51%, transparent 70%) 90% 0 / 190% 100%,
+    linear-gradient(90deg, #f8fcfd75, #d8e4e32b 41%, transparent 78%) top / 100% 1px no-repeat;
+  opacity: .5;
+  pointer-events: none;
+  content: '';
+  transition: opacity 240ms ease, background-position 420ms cubic-bezier(.18, .7, .2, 1);
+}
+
+.issue-actions .issue-create:is(:hover, :focus-visible) {
+  background-color: #53616b9c;
+  border-color: #e2ebedc7;
+  box-shadow: inset 0 1px #fff8, inset 1px 0 #f5fcfd3d, inset 0 -1px #293744, 0 .3rem .84rem #020406a3;
+}
+
+.issue-actions .issue-create:is(:hover, :focus-visible)::before {
+  background-position: 20% 0, top;
+  opacity: 1;
+}
+
+.issue-actions .case-button:focus-visible {
+  outline: 2px solid #f6f5f0;
+  outline-offset: .24rem;
+}
+
+.issue-comments .issue-target {
+  margin-block: 1rem 0;
+  color: #bfc0bd;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: .75rem;
+}
+
+.issue-target span,
+.issue-draft code {
+  overflow-wrap: anywhere;
+}
+
+.issue-draft summary {
+  width: max-content;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+@media screen and (max-height: 29rem) {
+  [data-axis-active] .case-discussion .issue-comments {
+    font-size: .88rem;
+  }
+
+  [data-axis-active] .issue-comments .issue-actions {
+    margin-block-start: .65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .issue-actions .issue-create,
+  .issue-actions .issue-create::before {
+    transition: none;
+  }
+}
