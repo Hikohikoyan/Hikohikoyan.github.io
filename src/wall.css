@@ -497,6 +497,17 @@ html:has(.wall-page) {
   }
 }
 
+@media (max-width: 29rem) {
+  .wall-header .wall-nav:lang(en) {
+    column-gap: 0.12rem;
+  }
+
+  .wall-nav:lang(en) a {
+    padding-inline: 0.08rem;
+    font-size: clamp(0.7rem, 3.35vw, 0.78rem);
+  }
+}
+
 @media (hover: none), (pointer: coarse), (pointer: none) {
   .wall-footer {
     inset: auto 0 0;

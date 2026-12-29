@@ -243,6 +243,8 @@ def add_public_metadata(markup, page, pages, outputs, base):
     image_path = PurePosixPath('assets/og') / image_name
     if image_path not in outputs:
         image_path = PurePosixPath('assets/covers/hard-cad.webp')
+    if page == route(lang, 'services'):
+        image_path = PurePosixPath('assets/og/breakwater.jpg')
     image = public_url(base, image_path)
     fields = {
         'og:title': summary.title.strip(), 'og:description': summary.description.strip(),
@@ -251,7 +253,9 @@ def add_public_metadata(markup, page, pages, outputs, base):
         'og:image:alt': ('Hard-CAD 研究案例分享图' if article else 'Hikoyan Huang 个人作品集分享图')
                         if lang == 'zh' else ('Hard-CAD research case social card' if article else 'Hikoyan Huang portfolio social card'),
     }
-    if image_path.suffix == '.png':
+    if page == route(lang, 'services'):
+        fields['og:image:alt'] = '破浪 · 运动鞋材质精修' if lang == 'zh' else 'Breakwater · Footwear materials'
+    if image_path.suffix in {'.png', '.jpg'}:
         fields.update({'og:image:width': '1200', 'og:image:height': '630'})
     fields.update({'og:locale:alternate': SOCIAL_LOCALES[other] for other in versions if other != lang})
     tags = [f'<link rel="canonical" href="{escape(canonical)}">']
@@ -605,6 +609,7 @@ def render_wall(page, lang, entries, career, feed, recent):
         skip=LABELS[lang]['skip'], navigation=LABELS[lang]['navigation'], about=label('关于', 'About'),
         career=label('经历', 'Career'), work=label('作品', 'Work'), blog=label('博客', 'Blog'),
         recent=label('近期', 'Recent'),
+        services=label('服务', 'Services'),
         guestbook=label('留言', 'Guestbook'), switch=label('EN', '中'),
         social_label=label('社交档案', 'Social profiles'), github_url=escape(GITHUB), linkedin_url=escape(LINKEDIN),
         desktop_hint=label('左右浏览', 'Scroll sideways'), mobile_hint=label('上下浏览', 'Scroll down'),
@@ -1326,6 +1331,18 @@ def render_page(page, kind, slug, lang, entries, comments, career=None, gallerie
     )
 
 
+def render_services(page, lang):
+    copy = tomllib.loads((CONTENT / f'services.{lang}.toml').read_text(encoding='utf-8'))
+    template = Template((ROOT / 'templates/services.html').read_text(encoding='utf-8'))
+    other = 'zh' if lang == 'en' else 'en'
+    base = relative(page, '.')
+    return template.substitute(
+        lang=LANGS[lang], base=base, assets=f'{base}/assets/breakwater',
+        other_lang=LANGS[other], other_url=relative(page, route(other, 'services').parent) + '/',
+        **{key: escape(value) for key, value in copy.items()},
+    ).encode('utf-8')
+
+
 def build():
     entries = read_content()
     career = read_career()
@@ -1358,6 +1375,8 @@ def build():
         outputs[PurePosixPath(f'api/thoughts.{lang}.json')] = feed_json(thought_feed)
         outputs[PurePosixPath(f'api/thoughts.{lang}.js')] = feed_script(thought_feed)
         outputs[home] = render_wall(home, lang, entries, career[lang], thought_feed, recent).encode('utf-8')
+        service_page = route(lang, 'services')
+        outputs[service_page] = render_services(service_page, lang)
         recent_page = route(lang, 'recent')
         outputs[recent_page] = render_page(recent_page, 'recent', None, lang, entries, comments, recent=recent).encode('utf-8')
         for name in ('profile', 'career', 'camera', 'rendering', 'guestbook'):

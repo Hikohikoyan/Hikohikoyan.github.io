@@ -1,0 +1,119 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; --ink:#030609; --accent:#ff794f; --text:#f8f9fa; --line:#313b42; --soft:#b1bcc4; --edge:clamp(18px,5.1vw,110px); font:16px/1.65 Arial,"PingFang SC","Microsoft YaHei",sans-serif; background:#080c10; color:var(--text) }
+body,h1,h2,h3,p,dl,dd { margin:0 }
+a,button { text-decoration:none; color:inherit; font:inherit }
+button { padding:0; border:0; background:none; cursor:pointer }
+a:hover,button:hover,button[aria-pressed="true"] { color:var(--accent) }
+:focus-visible { outline:2px solid var(--accent); outline-offset:5px }
+header,nav,.brand,.actions,.bar,.tabs,.image-links,dialog div { display:flex; align-items:center }
+header,.bar,dialog div { justify-content:space-between }
+header { padding:0 var(--edge); height:68px; font-size:14px; background:var(--ink) }
+nav { gap:clamp(16px,3.2vw,60px) }
+nav a { padding:10px 0 }
+.brand { font-size:20px; font-weight:700; letter-spacing:-.045em; gap:9px }
+.campaign { height:min(52vw,92svh); min-height:440px; position:relative; overflow:hidden; background:var(--ink) }
+picture { display:block; position:absolute; right:0; width:76%; height:100% }
+picture img { width:100%; height:100%; object-fit:cover; mask-image:linear-gradient(to right,transparent,#000 23%) }
+.hero { position:absolute; top:49%; transform:translateY(-50%); left:var(--edge) }
+.mark { color:#fff; width:max-content; transform:skewX(-7deg); margin-left:-.2vw }
+.mark svg { display:block; height:min(7.15vw,11.4svh) }
+.mark svg+svg { margin-top:.6vw }
+h1 { font-size:clamp(17px,1.48vw,32px); margin-top:2.2vw; font-weight:520; letter-spacing:.035em; line-height:1.38 }
+:lang(en) h1 { max-width:17em; letter-spacing:-.018em }
+.actions { gap:2.2vw; margin-top:3.2vw; font-size:clamp(14px,1.06vw,21px) }
+#play { display:inline-flex; align-items:center; gap:15px; background:var(--text); padding:14px 23px; color:var(--ink); font-weight:600; border-radius:40px }
+#play:hover { background:var(--accent) }
+#play span,h3 span { font:14px Consolas,monospace }
+.block,footer { width:min(calc(100% - var(--edge) * 2),1580px); margin:auto }
+.block { padding-top:clamp(56px,7vw,148px) }
+.bar { margin-bottom:clamp(20px,2.6vw,45px); gap:20px }
+h2 { font-size:clamp(28px,3.25vw,65px); letter-spacing:-.04em; font-weight:550; line-height:1.22; text-wrap:balance }
+.tabs { gap:28px }
+.tabs button { padding-block:10px; font-size:15px; border-bottom:1px solid transparent; white-space:nowrap }
+.tabs button[aria-pressed="true"] { border-color:currentColor }
+.study { display:grid; grid-template-columns:minmax(0,2fr) minmax(355px,1fr); gap:4.5vw; align-items:center }
+.frame { --cut:39%; position:relative; aspect-ratio:1.5; isolation:isolate; background:#0c1219; overflow:hidden }
+.frame img,#split { position:absolute; inset:0; width:100%; height:100%; margin:0 }
+#start { clip-path:inset(0 calc(100% - var(--cut)) 0 0) }
+.frame i { position:absolute; left:var(--cut); top:0; height:100%; width:2px; background:white }
+.frame i:after { content:"‹　›"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:#fff; color:var(--ink); width:44px; height:44px; text-align:center; font:24px/40px Arial; letter-spacing:-.1em; border-radius:50% }
+.frame span { position:absolute; padding:5px 11px; font-size:13px; background:#030609d9; top:15px }
+#left { left:15px }
+#right { right:15px }
+#split { opacity:0; cursor:ew-resize; touch-action:pan-y }
+.frame:focus-within { outline:2px solid var(--accent); outline-offset:3px }
+.image-links { justify-content:space-between; margin-top:12px; font-size:14px; color:var(--soft) }
+.modes { justify-content:space-between; border-bottom:1px solid var(--line); gap:8px }
+.copy { margin-bottom:38px }
+#notes p { margin:28px 0 14px; font-size:clamp(17px,1.36vw,26px); line-height:1.85 }
+.muted,.bar span { font-size:14px; color:var(--soft) }
+article { padding:clamp(30px,3vw,64px) 0; border-top:1px solid var(--line); display:grid; grid-template-columns:1fr 1.2fr 1.57fr; gap:3.8vw; align-items:baseline }
+h3 { font-size:clamp(20px,1.62vw,32px); font-weight:550; display:flex; gap:16px; align-items:baseline; line-height:1.35 }
+h3 span { color:var(--accent) }
+article p,dl,#contact p { line-height:1.88; color:#d3dce1; font-size:clamp(15px,1.08vw,23px) }
+dl { display:grid; grid-template-columns:max-content 1fr; gap:12px 22px }
+dt { color:var(--soft) }
+.formats { display:grid; grid-template-columns:4fr 7.5fr; gap:1.2vw; font-size:14px }
+.formats img { display:block; width:100%; height:auto; margin-bottom:9px }
+#contact { display:grid; grid-template-columns:1fr 1.4fr; gap:28px; padding-bottom:6vw }
+#contact a { display:inline-block; margin-top:16px; color:var(--accent); font-size:clamp(18px,1.6vw,32px) }
+#contact p+p { margin-top:8px }
+footer { padding:28px 0 36px; border-top:1px solid var(--line); color:var(--soft); font-size:13px; line-height:1.9 }
+footer a { text-decoration:underline; text-underline-offset:.22em }
+dialog { width:min(94vw,110svh); padding:0; border:0; color:var(--text); background:var(--ink) }
+dialog::backdrop { background:#000e }
+dialog p,dialog div { padding:12px 18px; font-size:14px }
+video { width:100%; max-height:72svh; display:block }
+@media(min-aspect-ratio:19/10) { .campaign { height:48vw } .mark svg { height:7vw } }
+@media(max-width:1050px) {
+  .study { grid-template-columns:minmax(0,1fr); gap:14px }
+  .copy { margin:0 }
+  .modes { justify-content:start; gap:28px }
+  #notes p { margin:15px 0 10px }
+  picture img { object-fit:contain }
+  .actions { flex-direction:column; align-items:start }
+  .hero { max-width:31% }
+  .mark svg { height:7vw }
+  article { grid-template-columns:1fr 1.3fr; row-gap:15px }
+  h3 { grid-column:1/-1 }
+  #contact { grid-template-columns:1fr 1.15fr }
+}
+@media(max-width:700px) {
+  header { height:56px; font-size:12px }
+  nav { gap:4vw }
+  .brand { font-size:17px }
+  .brand img { display:none }
+  .campaign { height:auto; min-height:0; padding-bottom:22px }
+  picture { width:100%; position:static; aspect-ratio:4/5 }
+  picture img { display:block; mask-image:linear-gradient(#000 86%,transparent) }
+  .hero { position:static; transform:none; padding-inline:var(--edge); max-width:none }
+  .mark { display:flex; gap:1vw; position:absolute; top:6vw; left:var(--edge) }
+  .mark svg { height:13vw }
+  .mark svg+svg { margin-top:0 }
+  h1,:lang(en) h1 { position:absolute; left:var(--edge); top:22.6vw; font-size:3.78vw; max-width:92vw; margin:0 }
+  .actions { flex-direction:row; align-items:center; justify-content:space-between; margin:-8px 0 0; position:relative }
+  #play { padding:12px 17px; gap:9px }
+  .block { padding-top:46px }
+  .study { gap:8px }
+  .frame { width:100vw; margin-left:calc(-1 * var(--edge)) }
+  .frame span { top:9px; font-size:12px; padding:4px 9px }
+  #left { left:10px } #right { right:10px }
+  .frame i:after { width:36px; height:36px; font:21px/33px Arial }
+  .bar { display:block; margin-bottom:12px }
+  .bar span { display:block; margin:8px 0 22px }
+  .tabs { margin-top:10px }
+  .modes { justify-content:space-between; gap:3px }
+  .modes button { font-size:clamp(12px,3.35vw,15px) }
+  article,#contact { grid-template-columns:1fr }
+  article { padding-block:24px; gap:14px }
+  dl { gap:8px 16px }
+  .formats { gap:10px; font-size:12px }
+  #contact { padding-bottom:36px; gap:16px }
+  #contact a { margin-top:10px }
+}
+@media(max-width:380px) {
+  nav { gap:10px }
+  :lang(en) nav a[href="#material"] { display:none }
+  #play span { display:none }
+  .modes button { font-size:11px }
+}
