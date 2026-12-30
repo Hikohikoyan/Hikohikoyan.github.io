@@ -135,7 +135,11 @@ dialog video { width:100%; max-height:72svh; display:block }
 }
 
 @media(prefers-reduced-motion:no-preference) {
-  @view-transition { navigation:auto }
-  .keyframe { view-transition-name:breakwater }
-  ::view-transition-group(breakwater) { animation-duration:.55s; animation-timing-function:cubic-bezier(.16,.7,.2,1) }
+  @keyframes reveal-type {
+    from { opacity:0; translate:0 16px }
+    to { opacity:1; translate:0 0 }
+  }
+  .mark { animation:reveal-type .55s cubic-bezier(.19,.8,.25,1) backwards }
+  .hero h1,.actions { animation:reveal-type .5s .09s cubic-bezier(.19,.8,.25,1) backwards }
+  dialog[open] { animation:reveal-type .24s ease-out }
 }
