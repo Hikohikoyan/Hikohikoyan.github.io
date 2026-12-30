@@ -12,8 +12,11 @@ nav { gap:clamp(16px,3.2vw,60px) }
 nav a { padding:10px 0 }
 .brand { font-size:20px; font-weight:700; letter-spacing:-.045em; gap:9px }
 .campaign { height:min(52vw,92svh); min-height:440px; position:relative; overflow:hidden; background:var(--ink) }
-picture { display:block; position:absolute; right:0; width:76%; height:100% }
-picture img { width:100%; height:100%; object-fit:cover; mask-image:linear-gradient(to right,transparent,#000 23%) }
+.keyframe { position:absolute; right:0; width:76%; height:100%; mask-image:linear-gradient(to right,transparent,#000 23%) }
+picture { display:block; height:100% }
+picture img,.keyframe video { width:100%; height:100%; object-fit:cover }
+.keyframe video { position:absolute; inset:0; opacity:0; transition:opacity .19s ease; pointer-events:none }
+.keyframe video[data-playing] { opacity:1 }
 .hero { position:absolute; top:49%; transform:translateY(-50%); left:var(--edge) }
 .mark { color:#fff; width:max-content; transform:skewX(-7deg); margin-left:-.2vw }
 .mark svg { display:block; height:min(7.15vw,11.4svh) }
@@ -26,6 +29,12 @@ h1 { font-size:clamp(17px,1.48vw,32px); margin-top:2.2vw; font-weight:520; lette
 #play span,h3 span { font:14px Consolas,monospace }
 .block,footer { width:min(calc(100% - var(--edge) * 2),1580px); margin:auto }
 .block { padding-top:clamp(56px,7vw,148px) }
+.brief { display:grid; grid-template-columns:1fr 1.4fr; gap:28px; align-items:baseline }
+.brief p { font-size:clamp(18px,1.55vw,31px); text-wrap:pretty; max-width:42em; line-height:1.8; color:#d4dbe0 }
+.next { display:flex; align-items:center; justify-content:space-between; gap:18px; border-top:1px solid var(--line); padding:3vw 0; width:min(calc(100% - var(--edge) * 2),1580px); margin:auto }
+.next a { display:flex; align-items:center; gap:2.5vw; font-size:14px }
+.next strong { display:block; margin-top:5px; font-size:clamp(24px,3vw,60px); font-weight:500; letter-spacing:-.05em }
+.next img { width:min(19vw,300px); height:min(11vw,180px); object-fit:cover }
 .bar { margin-bottom:clamp(20px,2.6vw,45px); gap:20px }
 h2 { font-size:clamp(28px,3.25vw,65px); letter-spacing:-.04em; font-weight:550; line-height:1.22; text-wrap:balance }
 .tabs { gap:28px }
@@ -63,14 +72,14 @@ footer a { text-decoration:underline; text-underline-offset:.22em }
 dialog { width:min(94vw,110svh); padding:0; border:0; color:var(--text); background:var(--ink) }
 dialog::backdrop { background:#000e }
 dialog p,dialog div { padding:12px 18px; font-size:14px }
-video { width:100%; max-height:72svh; display:block }
+dialog video { width:100%; max-height:72svh; display:block }
 @media(min-aspect-ratio:19/10) { .campaign { height:48vw } .mark svg { height:7vw } }
 @media(max-width:1050px) {
   .study { grid-template-columns:minmax(0,1fr); gap:14px }
   .copy { margin:0 }
   .modes { justify-content:start; gap:28px }
   #notes p { margin:15px 0 10px }
-  picture img { object-fit:contain }
+  picture img,.keyframe video { object-fit:contain }
   .actions { flex-direction:column; align-items:start }
   .hero { max-width:31% }
   .mark svg { height:7vw }
@@ -84,8 +93,9 @@ video { width:100%; max-height:72svh; display:block }
   .brand { font-size:17px }
   .brand img { display:none }
   .campaign { height:auto; min-height:0; padding-bottom:22px }
-  picture { width:100%; position:static; aspect-ratio:4/5 }
-  picture img { display:block; mask-image:linear-gradient(#000 86%,transparent) }
+  .keyframe { width:100%; position:static; aspect-ratio:4/5; mask-image:linear-gradient(#000 86%,transparent) }
+  picture img { display:block }
+  .keyframe video { display:none }
   .hero { position:static; transform:none; padding-inline:var(--edge); max-width:none }
   .mark { display:flex; gap:1vw; position:absolute; top:6vw; left:var(--edge) }
   .mark svg { height:13vw }
@@ -104,10 +114,16 @@ video { width:100%; max-height:72svh; display:block }
   .tabs { margin-top:10px }
   .modes { justify-content:space-between; gap:3px }
   .modes button { font-size:clamp(12px,3.35vw,15px) }
-  article,#contact { grid-template-columns:1fr }
+  article,#contact,.brief { grid-template-columns:1fr }
+  .brief { gap:15px }
+  .brief p { font-size:16px }
+  .next { padding:25px 0 }
+  .next a { font-size:12px }
+  .next img { width:22vw; height:22vw }
+  .next strong { font-size:clamp(16px,4.8vw,25px) }
   article { padding-block:24px; gap:14px }
   dl { gap:8px 16px }
-  .formats { gap:10px; font-size:12px }
+  .formats { gap:20px; font-size:13px; grid-template-columns:1fr }
   #contact { padding-bottom:36px; gap:16px }
   #contact a { margin-top:10px }
 }
@@ -116,4 +132,10 @@ video { width:100%; max-height:72svh; display:block }
   :lang(en) nav a[href="#material"] { display:none }
   #play span { display:none }
   .modes button { font-size:11px }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto }
+  .keyframe { view-transition-name:breakwater }
+  ::view-transition-group(breakwater) { animation-duration:.55s; animation-timing-function:cubic-bezier(.16,.7,.2,1) }
 }

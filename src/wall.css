@@ -282,6 +282,26 @@
   min-inline-size: 0;
 }
 
+.wall-film {
+  background: #030609;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  block-size: 100%;
+}
+
+.wall-film video {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 3 / 2;
+  max-block-size: 100%;
+  object-fit: contain;
+}
+
+#breakwater .wall-preview {
+  min-block-size: 0;
+  overflow: hidden;
+}
+
 .wall-preview > .card-preview {
   padding: clamp(0.4rem, 0.9vw, 0.78rem) var(--wall-card-pad);
 }
@@ -494,17 +514,6 @@ html:has(.wall-page) {
     flex-basis: 100%;
     justify-content: space-between;
     order: 2;
-  }
-}
-
-@media (max-width: 29rem) {
-  .wall-header .wall-nav:lang(en) {
-    column-gap: 0.12rem;
-  }
-
-  .wall-nav:lang(en) a {
-    padding-inline: 0.08rem;
-    font-size: clamp(0.7rem, 3.35vw, 0.78rem);
   }
 }
 

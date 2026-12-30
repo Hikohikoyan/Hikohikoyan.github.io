@@ -212,6 +212,13 @@ def structured_data(page, lang, base, canonical, image, description):
             'knowsAbout': ['CAD verification', 'Technical art', 'Procedural asset pipelines', 'Engine tooling'],
             'subjectOf': {'@id': HARD_CAD_DOI, '@type': 'ScholarlyArticle', 'name': HARD_CAD_TITLE},
         }
+    if page == route(lang, 'work', 'breakwater'):
+        return {
+            '@context': 'https://schema.org', '@type': 'CreativeWork', 'name': 'Breakwater',
+            'author': {'@id': person_id, '@type': 'Person', 'name': AUTHOR},
+            'url': canonical, 'description': description, 'image': image, 'inLanguage': LANGS[lang],
+            'isBasedOn': 'https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe',
+        }
     if page == route(lang, 'work', 'hard-cad'):
         return {
             '@context': 'https://schema.org', '@type': 'ScholarlyArticle', '@id': HARD_CAD_DOI,
@@ -243,7 +250,7 @@ def add_public_metadata(markup, page, pages, outputs, base):
     image_path = PurePosixPath('assets/og') / image_name
     if image_path not in outputs:
         image_path = PurePosixPath('assets/covers/hard-cad.webp')
-    if page == route(lang, 'services'):
+    if page == route(lang, 'work', 'breakwater'):
         image_path = PurePosixPath('assets/og/breakwater.jpg')
     image = public_url(base, image_path)
     fields = {
@@ -253,7 +260,7 @@ def add_public_metadata(markup, page, pages, outputs, base):
         'og:image:alt': ('Hard-CAD 研究案例分享图' if article else 'Hikoyan Huang 个人作品集分享图')
                         if lang == 'zh' else ('Hard-CAD research case social card' if article else 'Hikoyan Huang portfolio social card'),
     }
-    if page == route(lang, 'services'):
+    if page == route(lang, 'work', 'breakwater'):
         fields['og:image:alt'] = '破浪 · 运动鞋材质精修' if lang == 'zh' else 'Breakwater · Footwear materials'
     if image_path.suffix in {'.png', '.jpg'}:
         fields.update({'og:image:width': '1200', 'og:image:height': '630'})
@@ -512,6 +519,8 @@ def render_wall(page, lang, entries, career, feed, recent):
                      f'<span class="wall-feature-text">{escape(feature)}</span></p>') if feature else ''
         button = escape(action or label('读完整文章', 'Read the article'))
         link = escape(relative(page, destination))
+        if destination == route(lang, 'work', 'breakwater'):
+            link = link.removesuffix('index.html')
         return f'''<li class="wall-item" id="{escape(identifier)}" data-wall-card data-wall-kind="{kind}"{shape}{data}{preview_asset}>
           {fragments}<article class="wall-card">
             <header class="wall-card-head">
@@ -529,6 +538,12 @@ def render_wall(page, lang, entries, career, feed, recent):
 
     hard_cad = entries['work', lang]['hard-cad'][0]
     journals = read_journal_paragraphs(entries['notes', lang])
+    poster = escape(asset('/assets/breakwater/dusk.webp', page))
+    clip = escape(asset('/assets/breakwater/preview.mp4', page))
+    film_preview = f'''<div class="wall-film">
+      <video muted playsinline preload="none" data-preview="{clip}" poster="{poster}" aria-hidden="true"></video>
+      <span class="wall-credit">{label('原样鞋', 'Shoe')} © 2021 Shopify · CC BY 4.0 · {label('Hiko 改编', 'Adapted by Hiko')}</span>
+    </div>'''
     cards = [
         card('thoughts', route(lang, 'work', 'hard-cad'), 'Hard-CAD',
              label('三维几何验证 · 论文第一作者 · 2026', 'Geometry validation · First author · 2026'),
@@ -536,6 +551,12 @@ def render_wall(page, lang, entries, career, feed, recent):
              thumbnail='/assets/gallery/cad30-feedback.webp',
              aliases=('top', 'main', 'exhibition', 'evidence', 'career-hard-cad'),
              action=label('读论文案例', 'Read the paper case')),
+        card('breakwater', route(lang, 'work', 'breakwater'), label('破浪 · Breakwater', 'Breakwater'),
+             label('商品影像 · 材质与灯光', 'Product film · Materials and lighting'), 'work',
+             summary=label('镜头从鞋头绕到侧面。鞋眼周围的织纹和橙色皮饰上的针脚，留给特写。',
+                           'The camera arcs past the toe. Compare the original knit and the new stitching up close.'),
+             thumbnail='/assets/breakwater/dusk.webp', ratio=1.5, preview=film_preview,
+             action=label('看短片与材质对照', 'View film and materials')),
         card('recent', route(lang, 'recent'), label('近期技术成果', 'Recent technical work'),
              '2025–2026', 'research',
              summary=label('公开论文里的 CAD 检查、Android 语音交互和成对图像色彩工具。',
@@ -604,12 +625,11 @@ def render_wall(page, lang, entries, career, feed, recent):
     return WALL_TEMPLATE.substitute(
         lang=LANGS[lang], edition=lang, other_lang=LANGS[other], alternate=relative(page, route(other)),
         base=relative(page, '.'), title=label('思维卡片', 'Thought cards'),
-        description=label('Hikoyan Huang 的作品与笔记，包括 Hard-CAD、Nanite Tree Pipeline 和用 Python 写的 HLSL 读取器。',
-                          'Hikoyan Huang’s portfolio. Projects include Hard-CAD, Nanite Tree Pipeline, and a Python HLSL reader.'),
+        description=label('Hikoyan Huang 的作品与笔记，收录 Hard-CAD、《破浪》鞋履短片、Nanite Tree Pipeline 和 HLSL 读取器。',
+                          'Hikoyan Huang’s portfolio. Projects include Hard-CAD, the Breakwater footwear film, Nanite Tree Pipeline and a Python HLSL reader.'),
         skip=LABELS[lang]['skip'], navigation=LABELS[lang]['navigation'], about=label('关于', 'About'),
         career=label('经历', 'Career'), work=label('作品', 'Work'), blog=label('博客', 'Blog'),
         recent=label('近期', 'Recent'),
-        services=label('服务', 'Services'),
         guestbook=label('留言', 'Guestbook'), switch=label('EN', '中'),
         social_label=label('社交档案', 'Social profiles'), github_url=escape(GITHUB), linkedin_url=escape(LINKEDIN),
         desktop_hint=label('左右浏览', 'Scroll sideways'), mobile_hint=label('上下浏览', 'Scroll down'),
@@ -1315,7 +1335,7 @@ def render_page(page, kind, slug, lang, entries, comments, career=None, gallerie
         {**labels, 'notes': 'Blog' if lang == 'en' else '博客', 'page_class': page_class,
          'index_assets': index_assets, 'lang': LANGS[lang], 'alternate_lang': LANGS[other_lang], 'alternate': escape(alternate),
          'title': escape(title), 'description': escape(description), 'home_url': escape(home),
-         'notes_url': escape(notes),
+         'notes_url': escape(notes), 'work_url': relative(page, route(lang, 'work')),
          'discussion_nav': discussion_nav, 'body_attributes': body_attributes,
          'reading_assets': reading_assets, 'page_end': page_end,
          'discussion_assets': f'<link rel="stylesheet" href="{escape(relative(page, "issue-comments.css"))}">' if has_discussion else '',
@@ -1331,14 +1351,38 @@ def render_page(page, kind, slug, lang, entries, comments, career=None, gallerie
     )
 
 
-def render_services(page, lang):
+def render_work(page, lang):
+    copy = tomllib.loads((CONTENT / f'work.{lang}.toml').read_text(encoding='utf-8'))
+    template = Template((ROOT / 'templates/work.html').read_text(encoding='utf-8'))
+    other = 'zh' if lang == 'en' else 'en'
+    return template.substitute(
+        lang=LANGS[lang], base=relative(page, '.'), other_lang=LANGS[other],
+        other_url=relative(page, route(other, 'work').parent) + '/',
+        **{key: escape(value) for key, value in copy.items()},
+    ).encode('utf-8')
+
+
+def legacy_services(page, lang, base):
+    project = route(lang, 'work', 'breakwater')
+    url = relative(page, project.parent) + '/'
+    return f'''<!doctype html>
+<html lang="{LANGS[lang]}"><head>
+  <meta charset="utf-8">
+  <title>Breakwater · Hiko</title>
+  <link rel="canonical" href="{escape(public_url(base, project))}">
+  <script>location.replace("{url}" + (location.protocol === "file:" ? "index.html" : "") + location.search + location.hash)</script>
+  <meta http-equiv="refresh" content="0; url={url}">
+</head><body><a href="{url}">Breakwater · Hiko</a></body></html>'''.encode('utf-8')
+
+
+def render_breakwater(page, lang):
     copy = tomllib.loads((CONTENT / f'services.{lang}.toml').read_text(encoding='utf-8'))
     template = Template((ROOT / 'templates/services.html').read_text(encoding='utf-8'))
     other = 'zh' if lang == 'en' else 'en'
     base = relative(page, '.')
     return template.substitute(
         lang=LANGS[lang], base=base, assets=f'{base}/assets/breakwater',
-        other_lang=LANGS[other], other_url=relative(page, route(other, 'services').parent) + '/',
+        other_lang=LANGS[other], other_url=relative(page, route(other, 'work', 'breakwater').parent) + '/',
         **{key: escape(value) for key, value in copy.items()},
     ).encode('utf-8')
 
@@ -1375,8 +1419,10 @@ def build():
         outputs[PurePosixPath(f'api/thoughts.{lang}.json')] = feed_json(thought_feed)
         outputs[PurePosixPath(f'api/thoughts.{lang}.js')] = feed_script(thought_feed)
         outputs[home] = render_wall(home, lang, entries, career[lang], thought_feed, recent).encode('utf-8')
-        service_page = route(lang, 'services')
-        outputs[service_page] = render_services(service_page, lang)
+        work = route(lang, 'work')
+        outputs[work] = render_work(work, lang)
+        project = route(lang, 'work', 'breakwater')
+        outputs[project] = render_breakwater(project, lang)
         recent_page = route(lang, 'recent')
         outputs[recent_page] = render_page(recent_page, 'recent', None, lang, entries, comments, recent=recent).encode('utf-8')
         for name in ('profile', 'career', 'camera', 'rendering', 'guestbook'):
@@ -1399,6 +1445,9 @@ def build():
         payload = outputs[page]
         markup = payload.read_text(encoding='utf-8') if isinstance(payload, Path) else payload.decode('utf-8')
         outputs[page] = add_public_metadata(markup, page, page_set, outputs, base)
+    for lang in LANGS:
+        legacy = route(lang, 'services')
+        outputs[legacy] = legacy_services(legacy, lang, base)
     for name in ('About Me.html', 'tag/About Me.html'):
         legacy = PurePosixPath(name)
         outputs[legacy] = legacy_profile_page(legacy, base)

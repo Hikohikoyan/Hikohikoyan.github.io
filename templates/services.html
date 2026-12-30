@@ -10,30 +10,38 @@
   <link rel="icon" href="$base/assets/hiko-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="$base/services.css">
   <script defer src="$base/services.js"></script>
+  <script defer src="$base/portfolio.js"></script>
 </head>
 <body>
 <header>
-  <a class="brand" href="../" aria-label="$home"><img src="$base/assets/hiko-logo.svg" alt="" width="30" height="24">Hiko</a>
+  <a class="brand" href="../../" aria-label="$home"><img src="$base/assets/hiko-logo.svg" alt="" width="30" height="24">Hiko</a>
   <nav>
+    <a href="../">$works</a>
     <a href="#material">$compare</a>
     <a href="#services">$rates</a>
-    <a href="#contact">$contact</a>
     <a href="$other_url" hreflang="$other_lang" lang="$other_lang">$switch</a>
   </nav>
 </header>
 <main>
   <section class="campaign" aria-labelledby="title">
-    <picture>
-      <source media="(max-width: 700px)" srcset="$assets/cover.webp" width="1120" height="1400">
-      <img src="$assets/dusk.webp" alt="$still" width="1920" height="1280" fetchpriority="high">
-    </picture>
+    <div class="keyframe">
+      <picture>
+        <source media="(max-width: 700px)" srcset="$assets/cover.webp" width="1120" height="1400">
+        <img src="$assets/dusk.webp" alt="$still" width="1920" height="1280" fetchpriority="high">
+      </picture>
+      <video muted playsinline preload="none" aria-hidden="true" data-preview="$assets/preview.mp4"></video>
+    </div>
     <div class="hero">
       <div class="mark" aria-label="Breakwater" role="img">
         <svg viewBox="0 0 309 100" aria-hidden="true" fill="currentColor" fill-rule="evenodd"><path transform="translate(0,0)" d="M0 0 H34 Q57 0 57 21 V32 Q57 44 46 48 Q58 50 58 65 V78 Q58 100 34 100 H0Z M21 17V40H29Q36 40 36 32V25Q36 17 29 17Z M21 56V83H30Q37 83 37 75V64Q37 56 30 56Z"/><path transform="translate(63,0)" d="M0 0H34Q57 0 57 21V40Q57 54 47 59L59 100H37L28 64H21V100H0Z M21 17V47H29 Q36 47 36 39V25Q36 17 29 17Z"/><path transform="translate(127,0)" d="M0 0H48V18H21V40H44V57H21V82H48V100H0Z"/><path transform="translate(180,0)" d="M0 100L15 0H47L62 100H40L38 83H23L21 100Z M25 66H36L31 20Z"/><path transform="translate(247,0)" d="M0 0H21V38L38 0H60L40 44L62 100H39L26 64L21 74V100H0Z"/></svg><svg viewBox="0 0 350 100" aria-hidden="true" fill="currentColor" fill-rule="evenodd"><path transform="translate(0,0)" d="M0 0H20L24 61L32 0H50L58 61L62 0H82L71 100H48L41 49L34 100H11Z"/><path transform="translate(87,0)" d="M0 100L15 0H47L62 100H40L38 83H23L21 100Z M25 66H36L31 20Z"/><path transform="translate(154,0)" d="M0 0H56V19H39V100H17V19H0Z"/><path transform="translate(215,0)" d="M0 0H48V18H21V40H44V57H21V82H48V100H0Z"/><path transform="translate(268,0)" d="M0 0H34Q57 0 57 21V40Q57 54 47 59L59 100H37L28 64H21V100H0Z M21 17V47H29 Q36 47 36 39V25Q36 17 29 17Z"/><path transform="translate(332,0)" fill="#ff7348" d="M0 82H18V100H0Z"/></svg>
       </div>
-      <h1 id="title">$title</h1>
-      <div class="actions"><a href="$assets/orbit.mp4" id="play">$play <span>00:04</span></a><a href="#services">$rates ↓</a></div>
+      <h1 id="title">$subtitle</h1>
+      <div class="actions"><a href="$assets/orbit.mp4" id="play">$play <span>00:04</span></a><a href="#material">$compare ↓</a></div>
     </div>
+  </section>
+  <section class="brief block">
+    <h2>$project</h2>
+    <p>$direction</p>
   </section>
   <section id="material" class="block">
     <div class="bar">
@@ -62,6 +70,10 @@
       </div>
     </div>
   </section>
+  <div class="formats block">
+    <a href="$assets/cover.webp" target="_blank" rel="noopener"><img src="$assets/cover.webp" alt="$still" loading="lazy" width="1120" height="1400">$vertical ↗</a>
+    <a href="$assets/splash.webp" target="_blank" rel="noopener"><img src="$assets/splash.webp" alt="$splash" loading="lazy" width="1536" height="1024">$splash ↗</a>
+  </div>
   <section id="services" class="block">
     <div class="bar"><h2>$rates</h2><span>$billing</span></div>
     <article>
@@ -79,15 +91,18 @@
       <p>$body3</p>
       <dl><dt>$deliver</dt><dd>$output3</dd><dt>$cost</dt><dd>$price3</dd></dl>
     </article>
-    <div class="formats">
-      <a href="$assets/cover.webp" target="_blank" rel="noopener"><img src="$assets/cover.webp" alt="$still" loading="lazy" width="1120" height="1400">$vertical ↗</a>
-      <a href="$assets/splash.webp" target="_blank" rel="noopener"><img src="$assets/splash.webp" alt="$splash" loading="lazy" width="1536" height="1024">$splash ↗</a>
-    </div>
   </section>
   <section id="contact" class="block">
     <div><h2>$brief</h2><a href="mailto:heyhikoyan@gmail.com">heyhikoyan@gmail.com ↗</a></div>
     <div><p>$request</p><p>$match</p></div>
   </section>
+  <div class="next">
+    <a href="../../camera/">
+      <img src="$base/assets/photos/sunlit-passage.webp" alt="" loading="lazy" width="486" height="668">
+      <span>$next_project<strong>$next_title ↗</strong></span>
+    </a>
+    <a href="../">$works ↗</a>
+  </div>
 </main>
 <footer>
   $source <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe">Materials Variants Shoe © 2021 Shopify</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="$description">
+  <meta name="theme-color" content="#101112">
+  <meta name="referrer" content="no-referrer">
+  <title>$title · Hiko</title>
+  <link rel="icon" href="$base/assets/hiko-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="$base/work.css">
+  <link rel="stylesheet" href="$base/ink-pointer.css">
+  <script defer src="$base/portfolio.js"></script>
+  <script defer src="$base/ink-pointer.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../" aria-label="Hiko · $home"><img src="$base/assets/hiko-logo.svg" width="30" height="24" alt="">Hiko</a>
+    <nav>
+      <a href="../">$home</a>
+      <a href="mailto:heyhikoyan@gmail.com">$contact ↗</a>
+      <a href="$other_url" hreflang="$other_lang" lang="$other_lang">$switch</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>$title<sup>04</sup></h1>
+      <div class="layout" role="group" aria-label="$view">
+        <label><input type="radio" name="layout" value="grid" checked><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 0h7v7H0zm9 0h7v7H9zM0 9h7v7H0zm9 0h7v7H9z"/></svg>$gallery</label>
+        <label><input type="radio" name="layout" value="list"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1h16v2H0zm0 6h16v2H0zm0 6h16v2H0z"/></svg>$list</label>
+      </div>
+    </div>
+    <ol class="projects">
+      <li>
+        <a class="project" id="breakwater" href="breakwater/">
+          <div class="shot">
+            <video muted playsinline preload="none" poster="$base/assets/breakwater/dusk.webp" data-preview="$base/assets/breakwater/preview.mp4" aria-hidden="true"></video>
+          </div>
+          <h2>$shoe</h2>
+          <p>$shoe_role</p>
+        </a>
+      </li>
+      <li>
+        <a class="project" id="optics" href="../camera/">
+          <div class="shot">
+            <img src="$base/assets/photos/sunlit-passage.webp" alt="" width="486" height="668">
+          </div>
+          <h2>$optics</h2>
+          <p>$optics_role</p>
+        </a>
+      </li>
+      <li>
+        <a class="project" id="foliage" href="../rendering/">
+          <div class="shot">
+            <img src="$base/assets/gallery/nanite-generated-leaves.webp" alt="" loading="lazy">
+          </div>
+          <h2>Nanite Tree Pipeline</h2>
+          <p>$trees_role</p>
+        </a>
+      </li>
+      <li>
+        <a class="project" id="hard-cad" href="hard-cad/">
+          <div class="shot">
+            <img src="$base/assets/gallery/cad30-feedback.webp" alt="" loading="lazy">
+            <img class="revision" src="$base/assets/gallery/cad30-initial.webp" alt="" loading="lazy">
+          </div>
+          <h2>Hard-CAD</h2>
+          <p>$cad_role</p>
+        </a>
+      </li>
+    </ol>
+    <a class="more" href="../#exhibition">← $more</a>
+  </main>
+  <footer>
+    <p>$shoe_credit · <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe">Materials Variants Shoe © 2021 Shopify</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    <p>$tree_credit · <a href="https://nanitetree.github.io/">Nanite Tree Pipeline, Jiayao Zhang &amp; Hiko</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+  </footer>
+</body>
+</html>
